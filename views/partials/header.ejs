@@ -1,5 +1,13 @@
 <header class="bp-header">
-  <!-- Top Crimson Header Banner (PDF pages 2–7 & 16–19) -->
+  <!-- Thin Broadsheet Utility Bar -->
+  <div class="bp-utility-bar">
+    <div class="bp-utility-inner">
+      <span class="bp-utility-date"><%= new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) %></span>
+      <span class="bp-utility-edition">Stories. Voices. Perspective</span>
+    </div>
+  </div>
+
+  <!-- Centered Broadsheet Masthead (Manila Times x Carbon) -->
   <a href="/" class="bp-banner" aria-label="<%= site.publicationName %> Home">
     <div class="bp-banner-text">
       <span class="bp-banner-wordmark"><%= site.publicationName %></span>
@@ -7,17 +15,20 @@
     </div>
   </a>
 
-  <!-- Desktop Navigation (PDF pages 2–7) -->
+  <!-- Desktop Navigation Bar -->
   <nav class="bp-nav-desktop" aria-label="Primary Navigation">
-    <% site.nav.forEach(function(item) { 
-      const isActive = typeof currentPath !== 'undefined' && (currentPath === item.href || currentPath.startsWith(item.href + '/'));
-    %>
-      <a href="<%= item.href %>" class="bp-nav-link <%= isActive ? 'is-active' : '' %>"><%= item.label %></a>
-    <% }); %>
+    <div class="bp-nav-inner">
+      <% site.nav.forEach(function(item) { 
+        const isActive = typeof currentPath !== 'undefined' && (currentPath === item.href || currentPath.startsWith(item.href + '/'));
+      %>
+        <a href="<%= item.href %>" class="bp-nav-link <%= isActive ? 'is-active' : '' %>"><%= item.label %></a>
+      <% }); %>
+    </div>
   </nav>
 
-  <!-- Mobile Hamburger Toggle "=" (PDF pages 16–19) -->
+  <!-- Mobile Hamburger Toggle -->
   <div class="bp-nav-mobile-bar">
+    <span class="bp-mobile-label">Sections</span>
     <button
       type="button"
       class="bp-hamburger"
@@ -37,7 +48,4 @@
       <a href="<%= item.href %>" class="bp-mobile-link"><%= item.label %></a>
     <% }); %>
   </nav>
-
-  <!-- Thin Crimson Divider with Square End-Caps -->
-  <div class="bp-rule" aria-hidden="true"></div>
 </header>
