@@ -1,5 +1,5 @@
-<!-- News Section Page (Matching Mockup Image 1) -->
-<div class="sec-breadcrumb"><a href="/">Home</a> <span>›</span> <span>News</span></div>
+<!-- News Section Page — Full-Width Bottom Band, 24px Gutters, 16px Gaps -->
+<div class="sec-breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span>News</span></div>
 <div class="sec-mast-row">
   <h1 class="sec-mast-title">News</h1>
   <span class="sec-mast-tagline">Campus, community, and beyond.</span>
@@ -11,96 +11,61 @@
   const morePhotos = ['/images/card-quad-2.jpg', '/images/card-stc-3.jpg', '/images/news-walk.jpg'];
 %>
 
+<!-- Top 8 / 4 Editorial Grid (Lead + More News beside Latest News Ticker) -->
 <div class="sec-grid-8-4">
-  <!-- Main 8-Col Column -->
   <div class="sec-col-main">
-    <!-- Lead News Story -->
     <% if (newsLead) { %>
       <article class="sec-lead-split">
         <a href="/article/<%= newsLead.slug %>" class="sec-lead-img-wrap">
-          <img src="/images/card-stc-1.jpg" alt="<%= newsLead.title %>" class="ed-img">
+          <img src="/images/card-stc-1.jpg" alt="<%= newsLead.title %>" class="ed-img" fetchpriority="high" decoding="async">
         </a>
         <div class="sec-lead-text">
-          <div class="sec-red-bar"></div>
+          <div class="sec-red-bar" aria-hidden="true"></div>
           <span class="ed-kicker">NEWS / <%= newsLead.event_name || 'CAMPUS EVENTS' %></span>
           <a href="/article/<%= newsLead.slug %>"><h2 class="sec-lead-h2"><%= newsLead.title %></h2></a>
           <p class="ed-story-deck"><%= (newsLead.excerpt || '').replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %></p>
           <div class="ed-meta">
             <span>By <%= newsLead.byline || 'The Stripeline News Desk' %></span>
-            <span>|</span>
+            <span aria-hidden="true">|</span>
             <span><%= newsLead.published_at ? new Date(newsLead.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() : 'DEC 30, 2026' %></span>
           </div>
         </div>
       </article>
     <% } %>
 
-    <!-- More News (3-Column Row) -->
-    <div class="ed-section-head ed-section-head-serif">
-      <h2 class="ed-section-title-serif">More News</h2>
-    </div>
-    <div class="ed-grid-3 sec-more-grid">
-      <% moreNews.forEach(function(item, idx) { %>
-        <article class="ed-story-col">
-          <a href="/article/<%= item.slug %>" class="ed-story-link">
-            <div class="ed-story-media">
-              <img src="<%= morePhotos[idx] || '/images/card-stc-1.jpg' %>" alt="<%= item.title %>" class="ed-img" loading="lazy">
-            </div>
-            <div class="ed-story-body">
-              <span class="ed-kicker">NEWS / <%= item.event_name || 'CAMPUS' %></span>
-              <h3 class="ed-story-headline"><%= item.title %></h3>
-              <p class="ed-story-deck"><%= (item.excerpt || '').replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %></p>
-              <div class="ed-meta">
-                <span>By <%= item.byline || 'The Stripeline News Desk' %></span>
-                <span>|</span>
-                <span><%= item.published_at ? new Date(item.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() : 'DEC 28, 2026' %></span>
+    <!-- More News (3-Column Hairline Grid) -->
+    <section class="sec-subblock" aria-labelledby="more-news-heading">
+      <div class="sec-inline-head">
+        <h2 class="ed-section-title-serif" id="more-news-heading">More News</h2>
+      </div>
+      <div class="ed-grid-3 sec-more-grid">
+        <% moreNews.forEach(function(item, idx) { %>
+          <article class="ed-story-col">
+            <a href="/article/<%= item.slug %>" class="ed-story-link">
+              <div class="ed-story-media">
+                <img src="<%= morePhotos[idx] || '/images/card-stc-1.jpg' %>" alt="<%= item.title %>" class="ed-img" loading="lazy" decoding="async">
               </div>
-            </div>
-          </a>
-        </article>
-      <% }); %>
-    </div>
-
-    <!-- Bottom Split: CAMPUS UPDATES + IN FOCUS -->
-    <div class="sec-bottom-2col">
-      <div>
-        <div class="sec-bar-head">
-          <h3 class="sec-bar-title">CAMPUS UPDATES</h3>
-          <a href="/news/cass-events" class="ed-section-link">View All Updates →</a>
-        </div>
-        <div class="sec-thumb-list">
-          <% (events || []).slice(0, 3).forEach(function(ev, i) {
-            const imgs = ['/images/card-quad-2.jpg', '/images/card-stc-1.jpg', '/images/news-walk.jpg'];
-          %>
-            <a href="/news/<%= ev.slug %>" class="sec-thumb-row">
-              <img src="<%= imgs[i] || '/images/card-stc-1.jpg' %>" alt="<%= ev.name %>" class="sec-thumb-img">
-              <div>
-                <h4 class="sec-thumb-title"><%= ev.name %>: Campus Coverage &amp; Updates</h4>
-                <span class="ed-meta"><strong class="ed-kicker">CAMPUS</strong> | DEC <%= 26 - i %>, 2026</span>
+              <div class="ed-story-body">
+                <span class="ed-kicker">NEWS / <%= item.event_name || 'CAMPUS' %></span>
+                <h3 class="ed-story-headline"><%= item.title %></h3>
+                <p class="ed-story-deck"><%= (item.excerpt || '').replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %></p>
+                <div class="ed-meta">
+                  <span>By <%= item.byline || 'The Stripeline News Desk' %></span>
+                  <span aria-hidden="true">|</span>
+                  <span><%= item.published_at ? new Date(item.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() : 'DEC 28, 2026' %></span>
+                </div>
               </div>
             </a>
-          <% }); %>
-        </div>
+          </article>
+        <% }); %>
       </div>
-
-      <div>
-        <div class="sec-bar-head">
-          <h3 class="sec-bar-title">IN FOCUS</h3>
-        </div>
-        <a href="/feature" class="sec-infocus-card">
-          <img src="/images/news-library.jpg" alt="Inside CAS" class="sec-infocus-img">
-          <span class="ed-kicker">FEATURES</span>
-          <h4 class="sec-infocus-title">Inside CAS: How Student Initiatives Shape a More Active Campus</h4>
-          <p class="ed-story-deck">From academic support to creative projects, CAS students continue to build a more engaged and inclusive campus community.</p>
-          <span class="ed-meta">By The Stripeline Features Desk | DEC 29, 2026</span>
-        </a>
-      </div>
-    </div>
+    </section>
   </div>
 
   <!-- Right 4-Col LATEST NEWS Ticker Rail -->
-  <aside class="sec-col-rail">
+  <aside class="sec-col-rail" aria-labelledby="latest-news-heading">
     <div class="sec-bar-head">
-      <h3 class="sec-bar-title">LATEST NEWS</h3>
+      <h2 class="sec-bar-title" id="latest-news-heading">LATEST NEWS</h2>
     </div>
     <div class="sec-ticker-list">
       <%
@@ -112,7 +77,7 @@
             <span class="ed-kicker"><%= item.category_name || 'CAMPUS' %></span>
             <span class="ed-meta">| <%= tickerTimes[i] || '12:00 PM' %></span>
           </div>
-          <h4 class="sec-ticker-title"><%= item.title %></h4>
+          <h3 class="sec-ticker-title"><%= item.title %></h3>
         </a>
       <% }); %>
     </div>
@@ -121,3 +86,49 @@
     </div>
   </aside>
 </div>
+
+<!-- Full-Width 12-Col Bottom Band: CAMPUS UPDATES + IN FOCUS (Eliminates Empty Sidebar Void) -->
+<section class="sec-full-bottom" aria-label="Campus Updates and In Focus">
+  <div class="sec-bottom-2col">
+    <div class="sec-bottom-col">
+      <div class="sec-bar-head">
+        <h2 class="sec-bar-title">CAMPUS UPDATES</h2>
+        <a href="/news/cass-events" class="ed-section-link">View All Updates →</a>
+      </div>
+      <div class="sec-thumb-list">
+        <% (events || []).slice(0, 3).forEach(function(ev, i) {
+          const imgs = ['/images/card-quad-2.jpg', '/images/card-stc-1.jpg', '/images/news-walk.jpg'];
+        %>
+          <a href="/news/<%= ev.slug %>" class="sec-thumb-row">
+            <div class="sec-thumb-frame">
+              <img src="<%= imgs[i] || '/images/card-stc-1.jpg' %>" alt="<%= ev.name %>" class="ed-img" loading="lazy" decoding="async">
+            </div>
+            <div class="sec-thumb-body">
+              <span class="ed-kicker">CAMPUS · DEC <%= 26 - i %>, 2026</span>
+              <h3 class="sec-thumb-title"><%= ev.name %>: Campus Coverage &amp; Updates</h3>
+              <p class="ed-story-deck"><%= (ev.description || '').replace('[DEMO PREVIEW] ', '') %></p>
+            </div>
+          </a>
+        <% }); %>
+      </div>
+    </div>
+
+    <div class="sec-bottom-col sec-bottom-col-right">
+      <div class="sec-bar-head">
+        <h2 class="sec-bar-title">IN FOCUS</h2>
+        <a href="/feature" class="ed-section-link">Features →</a>
+      </div>
+      <a href="/feature" class="sec-infocus-card">
+        <div class="sec-infocus-frame">
+          <img src="/images/news-library.jpg" alt="Inside CAS" class="ed-img" loading="lazy" decoding="async">
+        </div>
+        <div class="sec-infocus-body">
+          <span class="ed-kicker">FEATURES</span>
+          <h3 class="sec-infocus-title">Inside CAS: How Student Initiatives Shape a More Active Campus</h3>
+          <p class="ed-story-deck">From academic support to creative projects, CAS students continue to build a more engaged and inclusive campus community at Xavier University – Ateneo de Cagayan.</p>
+          <span class="ed-meta">By The Stripeline Features Desk | DEC 29, 2026</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
