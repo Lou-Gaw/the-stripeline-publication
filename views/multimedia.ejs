@@ -1,0 +1,85 @@
+<!-- Multimedia Page: Event Category + 3 Pics (2x2) + Large Video Block (PDF page 7) -->
+<section class="bp-section bp-multimedia">
+  <div class="bp-multimedia-grid">
+    <!-- Top-Left: Event Category Tile -->
+    <% if (featuredEvent && featuredEvent.category_slug) { %>
+      <a href="/<%= featuredEvent.category_slug %>/<%= featuredEvent.slug %>" class="bp-tile bp-tile-media">
+        <% if (featuredEvent.cover_image) { %>
+          <img src="<%= featuredEvent.cover_image %>" alt="<%= featuredEvent.name %>" class="bp-tile-img">
+        <% } %>
+        <div class="bp-tile-overlay">
+          <span class="bp-demo-badge">[DEMO MEDIA — REPLACE WITH OFFICIAL XU/STRIPELINE PHOTOS]</span>
+          <span class="bp-tile-kicker">EVENT CATEGORY</span>
+          <span class="bp-tile-title">EX: <%= featuredEvent.name %></span>
+        </div>
+      </a>
+    <% } else { %>
+      <div class="bp-tile bp-tile-media">
+        <div class="bp-tile-overlay">
+          <span class="bp-tile-kicker">EVENT CATEGORY</span>
+          <span class="bp-tile-title">EX: TXC</span>
+        </div>
+      </div>
+    <% } %>
+
+    <!-- 3 Pics Tiles -->
+    <%
+      const fallbackPics = [
+        { src: '/images/demo-photo-1.svg', caption: 'STC Building & CAS Quadrangle — Photo by [DEMO CREDIT] / The Stripeline' },
+        { src: '/images/demo-photo-2.svg', caption: 'Room 214 Newsroom Desk — Photo by [DEMO CREDIT] / The Stripeline' },
+        { src: '/images/demo-photo-3.svg', caption: 'XU Covered Courts & CAS Tigers — Photo by [DEMO CREDIT] / The Stripeline' }
+      ];
+      for (let i = 0; i < 3; i++) {
+        const pic = photos && photos[i];
+        const imgSrc = pic && pic.filename
+          ? (pic.filename.startsWith('/') ? pic.filename : '/uploads/' + pic.filename)
+          : fallbackPics[i].src;
+        const caption = pic && pic.caption ? pic.caption : fallbackPics[i].caption;
+    %>
+      <div class="bp-tile bp-tile-media bp-tile-photo-card">
+        <img src="<%= imgSrc %>" alt="<%= caption %>" class="bp-tile-img bp-tile-img-bright">
+        <div class="bp-tile-caption"><%= caption %></div>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Large Centred Playable Video Block -->
+  <div class="bp-video-player bp-tile-video-large" id="bpMultimediaVideo">
+    <div class="bp-rec-badge" aria-hidden="true">
+      <span class="bp-rec-corner bp-rec-tl"></span>
+      <span class="bp-rec-corner bp-rec-tr"></span>
+      <span class="bp-rec-dot"></span>
+      <span class="bp-rec-text">REC</span>
+      <span class="bp-rec-corner bp-rec-bl"></span>
+      <span class="bp-rec-corner bp-rec-br"></span>
+    </div>
+    <div class="bp-video-top-bar">
+      <div class="bp-video-top-fill"></div>
+    </div>
+
+    <div class="bp-video-stage">
+      <% if (video && video.filename && video.mime_type && video.mime_type.startsWith('video/')) { %>
+        <video controls poster="/images/demo-video-poster.svg" class="bp-video-el" src="<%= video.filename.startsWith('/') ? video.filename : '/uploads/' + video.filename %>"></video>
+      <% } else { %>
+        <div class="bp-demo-video-wrap" data-demo-player>
+          <img src="/images/demo-video-poster.svg" alt="TXC & CASS Events Reel Poster" class="bp-demo-poster">
+          <canvas class="bp-demo-canvas" width="800" height="450" aria-label="Demo campus highlights video"></canvas>
+          <button type="button" class="bp-demo-play-overlay" aria-label="Play Demo Video">▶ PLAY DEMO REEL (04:10)</button>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="bp-video-controls">
+      <div class="bp-video-scrubber">
+        <span data-time-current>01:10</span>
+        <div class="bp-progress-track">
+          <div class="bp-progress-fill" data-progress-fill style="width: 28%;"></div>
+        </div>
+        <span>04:10</span>
+      </div>
+      <div class="bp-video-meta-line">
+        TXC &amp; CASS Events Highlights • [DEMO MEDIA — REPLACE WITH OFFICIAL XU/STRIPELINE VIDEO]
+      </div>
+    </div>
+  </div>
+</section>

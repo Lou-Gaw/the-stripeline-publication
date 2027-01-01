@@ -1,0 +1,134 @@
+<div class="page-header-actions">
+    <div>
+        <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Articles Management</h2>
+        <p style="color: var(--text-muted); font-size: 0.875rem;">Create, edit, publish, and manage all publication stories.</p>
+    </div>
+    <div style="display: flex; gap: 0.75rem; align-items: center;">
+        <a href="/admin/articles/new" class="btn btn-primary">
+            <i class="fas fa-plus"></i> New Article
+        </a>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header" style="flex-wrap: wrap; gap: 1rem;">
+        <h3 class="admin-card-title">
+            <i class="fas fa-newspaper"></i> All Articles 
+            <span style="font-size: 0.85rem; font-weight: 500; color: var(--text-muted); margin-left: 0.5rem;">
+                (<%= typeof articles !== 'undefined' && articles ? articles.length : 0 %>)
+            </span>
+        </h3>
+        
+        <% if (typeof categories !== 'undefined' && categories && categories.length > 0) { %>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                <label for="categoryFilter" style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Filter:</label>
+                <select id="categoryFilter" class="form-control" style="width: auto; padding: 0.4rem 0.75rem; font-size: 0.85rem;">
+                    <option value="all">All Categories</option>
+                    <% categories.forEach(function(cat) { %>
+                        <option value="<%= cat.name %>"><%= cat.name %></option>
+                    <% }); %>
+                </select>
+            </div>
+        <% } %>
+    </div>
+    <div class="admin-card-body" style="padding: 0;">
+        <% if (typeof articles !== 'undefined' && articles && articles.length > 0) { %>
+            <div class="table-responsive">
+                <table class="admin-table" id="articlesTable">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Author</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% articles.forEach(function(article) { %>
+                            <% 
+                                const dateVal = article.published_at || article.created_at;
+                                const formattedDate = dateVal ? new Date(dateVal).toLocaleDateString('en-US', { 
+                                    month: 'short', 
+                                    day: 'numeric', 
+                                    year: 'numeric' 
+                                }) : '—';
+                                const catName = article.category_name || (article.category && article.category.name) || 'Uncategorized';
+                                const catColor = article.category_color || (article.category && article.category.color) || '#C41E3A';
+                                const author = article.author_name || (article.author && article.author.display_name) || 'Staff Writer';
+                            %>
+                            <tr data-category="<%= catName %>">
+                                <td class="article-title-cell">
+                                    <a href="/admin/articles/<%= article.id %>/edit" style="font-weight: 600;">
+                                        <%= article.title %>
+                                    </a>
+                                    <% if (article.is_featured) { %>
+                                        <span class="badge badge-featured" style="margin-left: 0.35rem; font-size: 0.65rem;">
+                                            <i class="fas fa-star" style="font-size: 7px;"></i> Featured
+                                        </span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <span class="badge-category">
+                                        <span class="color-swatch-sm" style="background-color: <%= catColor %>;"></span>
+                                        <%= catName %>
+                                    </span>
+                                </td>
+                                <td style="color: var(--text-muted); font-size: 0.85rem;">
+                                    <%= author %>
+                                </td>
+                                <td>
+                                    <% if (article.is_published) { %>
+                                        <span class="badge badge-published">
+                                            <i class="fas fa-circle" style="font-size: 6px;"></i> Published
+                                        </span>
+                                    <% } else { %>
+                                        <span class="badge badge-draft">
+                                            <i class="fas fa-circle" style="font-size: 6px;"></i> Draft
+                                        </span>
+                                    <% } %>
+                                </td>
+                                <td class="table-date">
+                                    <%= formattedDate %>
+                                </td>
+                                <td style="text-align: right;">
+                                    <div class="actions-cell" style="justify-content: flex-end;">
+                                        <% if (article.slug && article.is_published) { %>
+                                            <a href="/article/<%= article.slug %>" target="_blank" class="btn btn-sm btn-outline btn-icon" title="View live article">
+                                                <i class="fas fa-external-link-alt"></i>
+                                            </a>
+                                        <% } %>
+                                        <a href="/admin/articles/<%= article.id %>/edit" class="btn btn-sm btn-outline" title="Edit Article">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </a>
+                                        <form 
+                                            action="/admin/articles/<%= article.id %>/delete" 
+                                            method="POST" 
+                                            class="delete-form" 
+                                            data-confirm="Are you sure you want to delete '<%= article.title.replace(/"/g, '&quot;') %>'? This action cannot be undone."
+                                            style="display: inline;"
+                                        >
+                                            <button type="submit" class="btn btn-sm btn-danger btn-icon" title="Delete Article">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } else { %>
+            <div class="empty-state">
+                <i class="fas fa-newspaper"></i>
+                <h3>No articles found</h3>
+                <p>No articles have been written yet. Start by drafting your first publication story.</p>
+                <a href="/admin/articles/new" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Write First Article
+                </a>
+            </div>
+        <% } %>
+    </div>
+</div>

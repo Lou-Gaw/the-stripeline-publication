@@ -1,0 +1,154 @@
+<div class="welcome-banner">
+    <div class="welcome-text">
+        <h2>Welcome back, <%= user && user.display_name ? user.display_name : 'Editor' %>!</h2>
+        <p>Here is an overview of publication content and site activity for The Stripeline.</p>
+    </div>
+    <div class="quick-actions-bar">
+        <a href="/admin/articles/new" class="btn btn-primary">
+            <i class="fas fa-plus"></i> New Article
+        </a>
+        <a href="/admin/categories" class="btn btn-outline">
+            <i class="fas fa-tags"></i> Manage Categories
+        </a>
+        <a href="/admin/media" class="btn btn-outline">
+            <i class="fas fa-images"></i> Media Library
+        </a>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card stat-articles">
+        <div class="stat-info">
+            <span class="stat-number"><%= stats && typeof stats.totalArticles !== 'undefined' ? stats.totalArticles : 0 %></span>
+            <span class="stat-label">Total Articles</span>
+        </div>
+        <div class="stat-icon">
+            <i class="fas fa-newspaper"></i>
+        </div>
+    </div>
+
+    <div class="stat-card stat-published">
+        <div class="stat-info">
+            <span class="stat-number"><%= stats && typeof stats.published !== 'undefined' ? stats.published : 0 %></span>
+            <span class="stat-label">Published</span>
+        </div>
+        <div class="stat-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+    </div>
+
+    <div class="stat-card stat-drafts">
+        <div class="stat-info">
+            <span class="stat-number"><%= stats && typeof stats.drafts !== 'undefined' ? stats.drafts : 0 %></span>
+            <span class="stat-label">Drafts</span>
+        </div>
+        <div class="stat-icon">
+            <i class="fas fa-pencil-alt"></i>
+        </div>
+    </div>
+
+    <div class="stat-card stat-categories">
+        <div class="stat-info">
+            <span class="stat-number"><%= stats && typeof stats.categories !== 'undefined' ? stats.categories : 0 %></span>
+            <span class="stat-label">Categories</span>
+        </div>
+        <div class="stat-icon">
+            <i class="fas fa-tags"></i>
+        </div>
+    </div>
+
+    <div class="stat-card stat-media">
+        <div class="stat-info">
+            <span class="stat-number"><%= stats && typeof stats.media !== 'undefined' ? stats.media : 0 %></span>
+            <span class="stat-label">Media Items</span>
+        </div>
+        <div class="stat-icon">
+            <i class="fas fa-photo-video"></i>
+        </div>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3 class="admin-card-title">
+            <i class="fas fa-clock"></i> Recent Articles
+        </h3>
+        <a href="/admin/articles" class="btn btn-sm btn-outline">
+            View All Articles <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+    <div class="admin-card-body" style="padding: 0;">
+        <% if (typeof recentArticles !== 'undefined' && recentArticles && recentArticles.length > 0) { %>
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th style="text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% recentArticles.forEach(function(article) { %>
+                            <% 
+                                const dateVal = article.published_at || article.created_at;
+                                const formattedDate = dateVal ? new Date(dateVal).toLocaleDateString('en-US', { 
+                                    month: 'short', 
+                                    day: 'numeric', 
+                                    year: 'numeric' 
+                                }) : '—';
+                                const catName = article.category_name || (article.category && article.category.name) || 'Uncategorized';
+                                const catColor = article.category_color || (article.category && article.category.color) || '#C41E3A';
+                            %>
+                            <tr>
+                                <td class="article-title-cell">
+                                    <a href="/admin/articles/<%= article.id %>/edit">
+                                        <%= article.title %>
+                                    </a>
+                                </td>
+                                <td>
+                                    <span class="badge-category">
+                                        <span class="color-swatch-sm" style="background-color: <%= catColor %>;"></span>
+                                        <%= catName %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <% if (article.is_published) { %>
+                                        <span class="badge badge-published">
+                                            <i class="fas fa-circle" style="font-size: 6px;"></i> Published
+                                        </span>
+                                    <% } else { %>
+                                        <span class="badge badge-draft">
+                                            <i class="fas fa-circle" style="font-size: 6px;"></i> Draft
+                                        </span>
+                                    <% } %>
+                                </td>
+                                <td class="table-date">
+                                    <%= formattedDate %>
+                                </td>
+                                <td style="text-align: right;">
+                                    <div class="actions-cell" style="justify-content: flex-end;">
+                                        <a href="/admin/articles/<%= article.id %>/edit" class="btn btn-sm btn-outline" title="Edit Article">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } else { %>
+            <div class="empty-state">
+                <i class="fas fa-newspaper"></i>
+                <h3>No articles found</h3>
+                <p>Start writing news stories and features to populate your publication.</p>
+                <a href="/admin/articles/new" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Create Your First Article
+                </a>
+            </div>
+        <% } %>
+    </div>
+</div>

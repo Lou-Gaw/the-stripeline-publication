@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Stripeline Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-header">
+            <h1 class="sidebar-logo">The <span>Stripeline</span></h1>
+            <p class="sidebar-subtitle">Content Management</p>
+        </div>
+        <nav class="sidebar-nav">
+            <!-- Navigation items with icons, active state based on currentPath or title -->
+            <a href="/admin" class="sidebar-link <%= title === 'Dashboard' ? 'active' : '' %>">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="/admin/articles" class="sidebar-link <%= title === 'Manage Articles' || title === 'New Article' || title === 'Edit Article' ? 'active' : '' %>">
+                <i class="fas fa-newspaper"></i> Articles
+            </a>
+            <a href="/admin/categories" class="sidebar-link <%= title === 'Manage Categories' ? 'active' : '' %>">
+                <i class="fas fa-tags"></i> Categories
+            </a>
+            <a href="/admin/events" class="sidebar-link <%= title === 'Manage Events' ? 'active' : '' %>">
+                <i class="fas fa-calendar-alt"></i> Events
+            </a>
+            <a href="/admin/media" class="sidebar-link <%= title === 'Media Library' ? 'active' : '' %>">
+                <i class="fas fa-images"></i> Media
+            </a>
+            <div class="sidebar-divider"></div>
+            <a href="/" target="_blank" class="sidebar-link">
+                <i class="fas fa-external-link-alt"></i> View Site
+            </a>
+            <form action="/admin/logout" method="POST" class="sidebar-logout">
+                <button type="submit" class="sidebar-link logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </form>
+        </nav>
+        <div class="sidebar-user">
+            <i class="fas fa-user-circle"></i>
+            <span><%= user ? user.display_name : 'Admin' %></span>
+        </div>
+    </aside>
+    <div class="admin-content">
+        <header class="admin-header">
+            <div class="admin-header-left">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="admin-page-title"><%= title %></h2>
+            </div>
+            <div class="admin-header-right">
+                <span class="admin-user-name"><%= user ? user.display_name : 'Admin' %></span>
+            </div>
+        </header>
+        <main class="admin-main">
+            <%- body %>
+        </main>
+    </div>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

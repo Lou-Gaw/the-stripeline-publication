@@ -1,0 +1,149 @@
+<!-- Top / Recent Stories Carousel (PDF pages 2 & 16) -->
+<section class="bp-section">
+  <div class="bp-carousel" id="bpCarousel">
+    <div class="bp-carousel-track">
+      <% if (carouselArticles && carouselArticles.length > 0) { %>
+        <% carouselArticles.forEach(function(item, idx) { %>
+          <a
+            href="/article/<%= item.slug %>"
+            class="bp-carousel-slide <%= idx === 0 ? 'is-active' : '' %>"
+            data-slide="<%= idx %>"
+          >
+            <div class="bp-tile bp-tile-hero">
+              <% if (item.image) { %>
+                <img src="<%= item.image %>" alt="<%= item.title %>" class="bp-tile-img">
+              <% } %>
+              <div class="bp-tile-overlay">
+                <% if (item.is_demo) { %>
+                  <span class="bp-demo-badge">[DEMO PREVIEW — REPLACE BEFORE PUBLISHING]</span>
+                <% } %>
+                <span class="bp-tile-kicker">TOP / RECENT STORIES</span>
+                <span class="bp-tile-title"><%= item.title %></span>
+              </div>
+            </div>
+            <p class="bp-lead-caption">
+              <%= item.excerpt || 'A lead or short description of what the article is about.' %>
+            </p>
+          </a>
+        <% }); %>
+      <% } else { %>
+        <div class="bp-carousel-slide is-active">
+          <div class="bp-tile bp-tile-hero">
+            <div class="bp-tile-overlay">
+              <span class="bp-tile-kicker">TOP / RECENT STORIES (CAROUSELS)</span>
+            </div>
+          </div>
+          <p class="bp-lead-caption">A lead or short description of what the article is about.</p>
+        </div>
+      <% } %>
+    </div>
+
+    <% if (carouselArticles && carouselArticles.length > 1) { %>
+      <div class="bp-carousel-controls">
+        <button type="button" class="bp-carousel-btn" id="bpPrevSlide" aria-label="Previous story">‹</button>
+        <div class="bp-carousel-dots" id="bpCarouselDots">
+          <% carouselArticles.forEach(function(_, idx) { %>
+            <button
+              type="button"
+              class="bp-dot <%= idx === 0 ? 'is-active' : '' %>"
+              data-dot="<%= idx %>"
+              aria-label="Go to slide <%= idx + 1 %>"
+            ></button>
+          <% }); %>
+        </div>
+        <button type="button" class="bp-carousel-btn" id="bpNextSlide" aria-label="Next story">›</button>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- 3-Column Article Cards (2-Column on Mobile) -->
+<section class="bp-section">
+  <div class="bp-cards-3">
+    <% recentArticles.forEach(function(item) { %>
+      <a href="/article/<%= item.slug %>" class="bp-card-link">
+        <div class="bp-tile bp-tile-card">
+          <% if (item.image) { %>
+            <img src="<%= item.image %>" alt="<%= item.title %>" class="bp-tile-img">
+          <% } %>
+          <div class="bp-tile-overlay">
+            <% if (item.is_demo) { %>
+              <span class="bp-demo-badge">[DEMO PREVIEW — REPLACE BEFORE PUBLISHING]</span>
+            <% } %>
+            <span class="bp-tile-label">ARTICLE</span>
+            <span class="bp-tile-sub"><%= item.title %></span>
+          </div>
+        </div>
+        <p class="bp-card-desc">
+          <%= item.excerpt || 'A brief description of the article.' %>
+        </p>
+      </a>
+    <% }); %>
+  </div>
+</section>
+
+<!-- Bottom Split: 2x2 Highlights + News Coverage / Video Highlights Player -->
+<section class="bp-section bp-bottom-split">
+  <div class="bp-split-col">
+    <div class="bp-rule bp-rule-sub" aria-hidden="true"></div>
+    <div class="bp-highlights-grid">
+      <% highlightArticles.slice(0, 4).forEach(function(item) { %>
+        <a href="/article/<%= item.slug %>" class="bp-tile bp-tile-highlight">
+          <% if (item.image) { %>
+            <img src="<%= item.image %>" alt="<%= item.title %>" class="bp-tile-img">
+          <% } %>
+          <div class="bp-tile-overlay">
+            <span class="bp-tile-label">HIGHLIGHTS</span>
+            <span class="bp-tile-mini"><%= item.title %></span>
+          </div>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+
+  <div class="bp-split-col bp-split-video">
+    <div class="bp-rule bp-rule-sub" aria-hidden="true"></div>
+    <div class="bp-video-player" id="bpVideoPlayer">
+      <div class="bp-rec-badge" aria-hidden="true">
+        <span class="bp-rec-corner bp-rec-tl"></span>
+        <span class="bp-rec-corner bp-rec-tr"></span>
+        <span class="bp-rec-dot"></span>
+        <span class="bp-rec-text">REC</span>
+        <span class="bp-rec-corner bp-rec-bl"></span>
+        <span class="bp-rec-corner bp-rec-br"></span>
+      </div>
+      <div class="bp-video-top-bar">
+        <div class="bp-video-top-fill" id="bpVideoBar"></div>
+      </div>
+
+      <div class="bp-video-stage">
+        <% if (videoHighlight && videoHighlight.filename && videoHighlight.mime_type && videoHighlight.mime_type.startsWith('video/')) { %>
+          <video class="bp-video-el" id="bpVideoEl" poster="/images/demo-video-poster.svg" src="<%= videoHighlight.filename.startsWith('/') ? videoHighlight.filename : '/uploads/' + videoHighlight.filename %>"></video>
+        <% } else { %>
+          <div class="bp-demo-video-wrap" id="bpHomeDemoWrap" data-demo-player>
+            <img src="/images/demo-video-poster.svg" alt="XU–Ateneo News Coverage Highlights" class="bp-demo-poster">
+            <canvas class="bp-demo-canvas" width="640" height="360" aria-label="Demo campus highlights video"></canvas>
+            <button type="button" class="bp-demo-play-overlay" aria-label="Play Demo Video">▶</button>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="bp-video-controls">
+        <div class="bp-video-scrubber">
+          <span id="bpTimeCurrent" data-time-current>01:10</span>
+          <div class="bp-progress-track">
+            <div class="bp-progress-fill" data-progress-fill style="width: 28%;"></div>
+          </div>
+          <span id="bpTimeTotal">04:10</span>
+        </div>
+        <div class="bp-video-buttons" aria-label="Video player controls">
+          <button type="button" class="bp-player-btn" title="Loop" aria-label="Loop">↻</button>
+          <button type="button" class="bp-player-btn" title="Previous" aria-label="Previous">⏮</button>
+          <button type="button" class="bp-player-btn is-main" id="bpPlayPause" title="Play / Pause" aria-label="Play or Pause">❚❚</button>
+          <button type="button" class="bp-player-btn" title="Next" aria-label="Next">⏭</button>
+          <button type="button" class="bp-player-btn" title="Shuffle" aria-label="Shuffle">⇄</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

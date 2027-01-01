@@ -1,0 +1,43 @@
+<header class="bp-header">
+  <!-- Top Crimson Header Banner (PDF pages 2–7 & 16–19) -->
+  <a href="/" class="bp-banner" aria-label="<%= site.publicationName %> Home">
+    <div class="bp-banner-text">
+      <span class="bp-banner-wordmark"><%= site.publicationName %></span>
+      <span class="bp-banner-subtitle">Xavier University – Ateneo de Cagayan • College of Arts and Sciences</span>
+    </div>
+  </a>
+
+  <!-- Desktop Navigation (PDF pages 2–7) -->
+  <nav class="bp-nav-desktop" aria-label="Primary Navigation">
+    <% site.nav.forEach(function(item) { 
+      const isActive = typeof currentPath !== 'undefined' && (currentPath === item.href || currentPath.startsWith(item.href + '/'));
+    %>
+      <a href="<%= item.href %>" class="bp-nav-link <%= isActive ? 'is-active' : '' %>"><%= item.label %></a>
+    <% }); %>
+  </nav>
+
+  <!-- Mobile Hamburger Toggle "=" (PDF pages 16–19) -->
+  <div class="bp-nav-mobile-bar">
+    <button
+      type="button"
+      class="bp-hamburger"
+      id="bpMenuToggle"
+      aria-label="Toggle Menu"
+      aria-expanded="false"
+      aria-controls="bpMobileDrawer"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <nav class="bp-nav-mobile-drawer" id="bpMobileDrawer" aria-label="Mobile Navigation" hidden>
+    <% site.nav.forEach(function(item) { %>
+      <a href="<%= item.href %>" class="bp-mobile-link"><%= item.label %></a>
+    <% }); %>
+  </nav>
+
+  <!-- Thin Crimson Divider with Square End-Caps -->
+  <div class="bp-rule" aria-hidden="true"></div>
+</header>

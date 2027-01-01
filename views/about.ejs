@@ -1,0 +1,53 @@
+<!-- About Us & Official Editorial Board — Exact Blueprint Layout (PDF page 6) -->
+<section class="bp-section bp-about">
+  <h1 class="bp-about-title">ABOUT THE<br>PUBLICATION</h1>
+  <p class="bp-about-copy"><%= site.about %></p>
+
+  <div class="bp-rule bp-rule-wide" aria-hidden="true"></div>
+
+  <h2 class="bp-board-heading">EDITORIAL BOARD</h2>
+
+  <%
+    const roster = (typeof board !== 'undefined' && board && board.length > 0) ? board : site.editorialBoard;
+    const eic = roster[0];
+    const members = roster.slice(1);
+  %>
+
+  <% if (eic) { %>
+    <!-- Blueprint Apex Position: EIC Circle Centred Below Heading, Text to the Right -->
+    <div class="bp-board-eic-wrap">
+      <div class="bp-board-eic">
+        <div class="bp-board-circle bp-board-monogram">
+          <% if (eic.photo) { %>
+            <img src="<%= eic.photo %>" alt="<%= eic.name %>">
+          <% } else { %>
+            <span><%= eic.initials %></span>
+          <% } %>
+        </div>
+        <div class="bp-board-meta">
+          <span class="bp-board-role">EIC • <%= eic.position %></span>
+          <span class="bp-board-name"><%= eic.name %></span>
+        </div>
+      </div>
+    </div>
+  <% } %>
+
+  <!-- Blueprint Two-Column Vertical Axes Below EIC -->
+  <div class="bp-board-grid">
+    <% members.forEach(function(member) { %>
+      <div class="bp-board-member">
+        <div class="bp-board-circle bp-board-monogram">
+          <% if (member.photo) { %>
+            <img src="<%= member.photo %>" alt="<%= member.name %>">
+          <% } else { %>
+            <span><%= member.initials %></span>
+          <% } %>
+        </div>
+        <div class="bp-board-meta">
+          <span class="bp-board-role"><%= member.position %></span>
+          <span class="bp-board-name"><%= member.name %></span>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</section>

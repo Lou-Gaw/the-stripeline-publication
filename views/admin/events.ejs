@@ -1,0 +1,78 @@
+<div class="page-header-actions">
+    <div>
+        <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Manage Events / Categories</h2>
+        <p style="color: var(--text-muted); font-size: 0.875rem;">Groupings shown inside News, Feature, Sports, Opinion, Literary, and Multimedia (e.g., TXC, CASS Events, GAOT).</p>
+    </div>
+</div>
+
+<% if (typeof error !== 'undefined' && error) { %>
+    <div style="background: #FEE2E2; color: #991B1B; padding: 0.85rem 1rem; border-radius: var(--radius-md); margin-bottom: 1.25rem; font-size: 0.875rem;">
+        <i class="fas fa-exclamation-circle"></i> <%= error %>
+    </div>
+<% } %>
+
+<div class="admin-card" style="margin-bottom: 1.5rem;">
+    <div class="admin-card-header">
+        <h3 class="admin-card-title"><i class="fas fa-plus-circle"></i> Add Event / Category</h3>
+    </div>
+    <div class="admin-card-body">
+        <form action="/admin/events" method="POST" class="admin-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="eventName">Event Name <span style="color: var(--primary-red);">*</span></label>
+                    <input type="text" id="eventName" name="name" class="form-control" placeholder="e.g. TXC, CASS Events, GAOT" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventSection">Parent Section <span style="color: var(--primary-red);">*</span></label>
+                    <select id="eventSection" name="category_id" class="form-control" required>
+                        <option value="">Select section...</option>
+                        <% categories.forEach(function(cat) { %>
+                            <option value="<%= cat.id %>"><%= cat.name %></option>
+                        <% }); %>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="eventDescription">Brief Description</label>
+                <input type="text" id="eventDescription" name="description" class="form-control" placeholder="A brief description of the event and its related articles and media coverage.">
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Event</button>
+        </form>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3 class="admin-card-title"><i class="fas fa-list"></i> Existing Events (<%= events.length %>)</h3>
+    </div>
+    <div class="admin-card-body" style="padding: 0;">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Event Name</th>
+                    <th>Section</th>
+                    <th>Slug</th>
+                    <th>Articles</th>
+                    <th style="text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% events.forEach(function(ev) { %>
+                    <tr>
+                        <td><strong><%= ev.name %></strong></td>
+                        <td><%= ev.category_name || '—' %></td>
+                        <td><code>/<%= ev.category_slug || 'section' %>/<%= ev.slug %></code></td>
+                        <td><%= ev.article_count %></td>
+                        <td style="text-align: right;">
+                            <form action="/admin/events/<%= ev.id %>/delete" method="POST" style="display: inline;">
+                                <button type="submit" class="btn btn-sm btn-danger btn-icon" title="Delete Event">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+</div>

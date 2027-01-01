@@ -1,0 +1,27 @@
+<!-- Section Landing: 2x2 Event / Category Grid (PDF pages 3 & 17) -->
+<section class="bp-section">
+  <% if (events && events.length > 0) { %>
+    <div class="bp-events-grid">
+      <% events.forEach(function(ev) { %>
+        <a href="/<%= category.slug %>/<%= ev.slug %>" class="bp-event-card">
+          <div class="bp-tile bp-tile-event">
+            <% if (ev.cover_image) { %>
+              <img src="<%= ev.cover_image %>" alt="<%= ev.name %>" class="bp-tile-img">
+            <% } %>
+            <div class="bp-tile-overlay">
+              <span class="bp-tile-kicker">EVENT / CATEGORY</span>
+              <span class="bp-tile-title"><%= ev.name %></span>
+            </div>
+          </div>
+          <p class="bp-event-desc">
+            <%= ev.description || 'A brief description of the event and its related articles and media coverage.' %>
+          </p>
+        </a>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="bp-empty-state">
+      <p>No events or categories have been added to <%= category.name %> yet.</p>
+    </div>
+  <% } %>
+</section>

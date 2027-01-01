@@ -1,0 +1,157 @@
+<div class="page-header-actions">
+    <div>
+        <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Media Library</h2>
+        <p style="color: var(--text-muted); font-size: 0.875rem;">Upload and manage photos, illustrations, and multimedia assets.</p>
+    </div>
+</div>
+
+<!-- Upload Zone & Form -->
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3 class="admin-card-title">
+            <i class="fas fa-cloud-upload-alt"></i> Upload New Media
+        </h3>
+    </div>
+    <div class="admin-card-body">
+        <form 
+            action="/admin/upload" 
+            method="POST" 
+            enctype="multipart/form-data" 
+            class="media-upload-form"
+            id="mediaUploadForm"
+        >
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="mediaFileInput">
+                    Choose File <span style="color: var(--primary-red);">*</span>
+                </label>
+                <input 
+                    type="file" 
+                    id="mediaFileInput" 
+                    name="file" 
+                    class="form-control" 
+                    accept="image/*,video/*" 
+                    required
+                >
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="mediaCaptionInput">
+                    Caption / Description
+                </label>
+                <input 
+                    type="text" 
+                    id="mediaCaptionInput" 
+                    name="caption" 
+                    class="form-control" 
+                    placeholder="Brief description or attribution credit..."
+                >
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="mediaEventInput">
+                    Event / Category
+                </label>
+                <select id="mediaEventInput" name="event_id" class="form-control">
+                    <option value="">None</option>
+                    <% if (typeof events !== 'undefined' && events) { %>
+                        <% events.forEach(function(ev) { %>
+                            <option value="<%= ev.id %>"><%= ev.category_name ? ev.category_name + ' — ' : '' %><%= ev.name %></option>
+                        <% }); %>
+                    <% } %>
+                </select>
+            </div>
+
+            <div>
+                <button type="submit" class="btn btn-primary" style="height: 42px;">
+                    <i class="fas fa-upload"></i> Upload Media
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Media Grid Gallery -->
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3 class="admin-card-title">
+            <i class="fas fa-images"></i> Uploaded Assets
+            <span style="font-size: 0.85rem; font-weight: 500; color: var(--text-muted); margin-left: 0.5rem;">
+                (<%= typeof media !== 'undefined' && media ? media.length : 0 %>)
+            </span>
+        </h3>
+    </div>
+    <div class="admin-card-body">
+        <% if (typeof media !== 'undefined' && media && media.length > 0) { %>
+            <div class="media-grid">
+                <% media.forEach(function(item) { %>
+                    <% 
+                        const uploadDate = item.uploaded_at ? new Date(item.uploaded_at).toLocaleDateString('en-US', {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric'
+                        }) : 'Recent';
+                        const isVideo = item.mime_type && item.mime_type.startsWith('video/');
+                        const fileSrc = item.filename && item.filename.startsWith('/') ? item.filename : '/uploads/' + item.filename;
+                    %>
+                    <div class="media-card">
+                        <div class="media-thumbnail-container">
+                            <% if (isVideo) { %>
+                                <video src="<%= fileSrc %>" preload="metadata" muted></video>
+                            <% } else { %>
+                                <img 
+                                    src="<%= fileSrc %>" 
+                                    alt="<%= item.caption || item.original_name %>" 
+                                    loading="lazy"
+                                    onerror="this.onerror=null; this.src='https://picsum.photos/seed/<%= item.id || 'media' %>/400/300';"
+                                >
+                            <% } %>
+
+                            <div class="media-overlay-actions">
+                                <form 
+                                    action="/admin/media/<%= item.id %>/delete" 
+                                    method="POST" 
+                                    class="delete-form"
+                                    data-confirm="Are you sure you want to delete this media item (<%= item.original_name %>)? This cannot be undone."
+                                >
+                                    <button type="submit" class="btn btn-sm btn-danger btn-icon" title="Delete Asset">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="media-info">
+                            <div>
+                                <div class="media-filename" title="<%= item.original_name %>">
+                                    <%= item.original_name %>
+                                </div>
+                                <div class="media-caption" title="<%= item.caption || '' %>">
+                                    <%= item.caption || 'No caption provided' %>
+                                </div>
+                            </div>
+
+                            <div class="media-meta-row">
+                                <span><i class="far fa-calendar-alt"></i> <%= uploadDate %></span>
+                                <button 
+                                    type="button" 
+                                    class="btn btn-sm btn-outline copy-url-btn" 
+                                    data-url="<%= fileSrc %>" 
+                                    title="Copy link to clipboard"
+                                    style="padding: 0.2rem 0.5rem; font-size: 0.75rem;"
+                                >
+                                    <i class="fas fa-copy"></i> Copy URL
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <div class="empty-state">
+                <i class="fas fa-photo-video"></i>
+                <h3>No media assets yet</h3>
+                <p>Upload photography, graphics, or multimedia files using the form above.</p>
+            </div>
+        <% } %>
+    </div>
+</div>

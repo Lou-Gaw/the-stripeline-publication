@@ -1,0 +1,244 @@
+<div class="page-header-actions">
+    <div>
+        <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">
+            <%= article ? 'Edit Article' : 'New Article' %>
+        </h2>
+        <p style="color: var(--text-muted); font-size: 0.875rem;">
+            <%= article ? 'Update article content, metadata, and status.' : 'Compose and publish a new story for The Stripeline.' %>
+        </p>
+    </div>
+    <div>
+        <a href="/admin/articles" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Back to Articles
+        </a>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3 class="admin-card-title">
+            <i class="fas <%= article ? 'fa-edit' : 'fa-pen-fancy' %>"></i>
+            <%= article ? 'Article Details' : 'Article Composer' %>
+        </h3>
+        <% if (article && article.slug) { %>
+            <a href="/article/<%= article.slug %>" target="_blank" class="btn btn-sm btn-outline">
+                <i class="fas fa-external-link-alt"></i> View Live
+            </a>
+        <% } %>
+    </div>
+    <div class="admin-card-body">
+        <form 
+            action="<%= article ? '/admin/articles/' + article.id : '/admin/articles' %>" 
+            method="POST" 
+            class="admin-form"
+            id="articleForm"
+        >
+            <div class="form-group">
+                <label for="articleTitle">
+                    Headline / Title <span style="color: var(--primary-red);">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="articleTitle" 
+                    name="title" 
+                    class="form-control" 
+                    placeholder="Enter engaging headline..." 
+                    value="<%= article ? article.title : '' %>" 
+                    required
+                >
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="articleCategory">
+                        Category <span style="color: var(--primary-red);">*</span>
+                    </label>
+                    <select id="articleCategory" name="category_id" class="form-control" required>
+                        <option value="">Select a category</option>
+                        <% if (typeof categories !== 'undefined' && categories) { %>
+                            <% categories.forEach(function(cat) { %>
+                                <option 
+                                    value="<%= cat.id %>" 
+                                    <%= (article && article.category_id == cat.id) ? 'selected' : '' %>
+                                >
+                                    <%= cat.name %>
+                                </option>
+                            <% }); %>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="articleImage">
+                        Featured Image URL
+                        <span class="label-hint">External URL or /uploads/ filename</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="articleImage" 
+                        name="image" 
+                        class="form-control" 
+                        placeholder="https://picsum.photos/seed/campus1/800/500" 
+                        value="<%= article && article.image ? article.image : '' %>"
+                    >
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="articleEvent">
+                        Event / Category Grouping
+                        <span class="label-hint">e.g. TXC, CASS Events, GAOT</span>
+                    </label>
+                    <select id="articleEvent" name="event_id" class="form-control">
+                        <option value="">None</option>
+                        <% if (typeof events !== 'undefined' && events) { %>
+                            <% events.forEach(function(ev) { %>
+                                <option
+                                    value="<%= ev.id %>"
+                                    <%= (article && article.event_id == ev.id) ? 'selected' : '' %>
+                                >
+                                    <%= ev.category_name ? ev.category_name + ' — ' : '' %><%= ev.name %>
+                                </option>
+                            <% }); %>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="articleByline">
+                        Author Byline
+                        <span class="label-hint">Shown as "AUTHOR: ..." on article</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="articleByline"
+                        name="byline"
+                        class="form-control"
+                        placeholder="e.g. Juan de la Cruz"
+                        value="<%= article && article.byline ? article.byline : '' %>"
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Image Preview</label>
+                <div class="image-preview-container" id="imagePreviewContainer">
+                    <img 
+                        id="imagePreview" 
+                        src="<%= article && article.image ? article.image : '' %>" 
+                        alt="Article preview image" 
+                        style="<%= article && article.image ? 'max-height: 240px;' : 'display: none;' %>"
+                    >
+                    <span 
+                        class="no-preview-text" 
+                        id="noPreviewText" 
+                        style="<%= article && article.image ? 'display: none;' : '' %>"
+                    >
+                        <i class="fas fa-image"></i> Enter an image URL above to preview
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="articleExcerpt">
+                    Excerpt / Deck
+                    <span class="label-hint">Brief 1-2 sentence lead summary</span>
+                </label>
+                <textarea 
+                    id="articleExcerpt" 
+                    name="excerpt" 
+                    class="form-control" 
+                    rows="2" 
+                    placeholder="Provide a compelling brief summary to hook readers..."
+                ><%= article && article.excerpt ? article.excerpt : '' %></textarea>
+                <p class="form-help">Displayed in cards, headers, and previews across the site.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="articleContent">
+                    Article Body <span style="color: var(--primary-red);">*</span>
+                    <span class="label-hint">HTML supported (&lt;p&gt;, &lt;h3&gt;, &lt;blockquote&gt;)</span>
+                </label>
+                <textarea 
+                    id="articleContent" 
+                    name="content" 
+                    class="form-control" 
+                    rows="16" 
+                    placeholder="<p>Write your article paragraphs here...</p>" 
+                    required
+                ><%= article && article.content ? article.content : '' %></textarea>
+                <p class="form-help">You can format text using HTML tags such as &lt;p&gt;, &lt;strong&gt;, &lt;em&gt;, &lt;h3&gt;, and &lt;blockquote&gt;.</p>
+            </div>
+
+            <div class="form-row" style="background: #F9FAFB; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-checkbox-label" for="isPublished">
+                        <span class="custom-switch">
+                            <input 
+                                type="checkbox" 
+                                id="isPublished" 
+                                name="is_published" 
+                                value="1" 
+                                <%= (article && article.is_published) ? 'checked' : '' %>
+                            >
+                            <span class="switch-slider"></span>
+                        </span>
+                        <span>Publish Status (Visible on live site)</span>
+                    </label>
+                    <p class="form-help" style="margin-left: 54px; margin-top: 0.2rem;">
+                        If unchecked, this article will be saved as a draft.
+                    </p>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-checkbox-label" for="isFeatured">
+                        <span class="custom-switch">
+                            <input 
+                                type="checkbox" 
+                                id="isFeatured" 
+                                name="is_featured" 
+                                value="1" 
+                                <%= (article && article.is_featured) ? 'checked' : '' %>
+                            >
+                            <span class="switch-slider"></span>
+                        </span>
+                        <span>Featured Story (Homepage Hero)</span>
+                    </label>
+                    <p class="form-help" style="margin-left: 54px; margin-top: 0.2rem;">
+                        Display in the Top/Recent Stories carousel.
+                    </p>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-checkbox-label" for="isHighlight">
+                        <span class="custom-switch">
+                            <input
+                                type="checkbox"
+                                id="isHighlight"
+                                name="is_highlight"
+                                value="1"
+                                <%= (article && article.is_highlight) ? 'checked' : '' %>
+                            >
+                            <span class="switch-slider"></span>
+                        </span>
+                        <span>Highlight Tile (Homepage 2×2 Grid)</span>
+                    </label>
+                    <p class="form-help" style="margin-left: 54px; margin-top: 0.2rem;">
+                        Show in the homepage Highlights grid.
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-check"></i>
+                    <%= article ? 'Update Article' : 'Publish Article' %>
+                </button>
+                <a href="/admin/articles" class="btn btn-outline">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

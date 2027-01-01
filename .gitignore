@@ -1,0 +1,8 @@
+node_modules/
+stripeline-web/
+stripeline.db-shm
+stripeline.db-wal
+.env
+*.log
+.DS_Store
+Thumbs.db

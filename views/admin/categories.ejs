@@ -1,0 +1,132 @@
+<div class="page-header-actions">
+    <div>
+        <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Category Management</h2>
+        <p style="color: var(--text-muted); font-size: 0.875rem;">Organize publication stories by editorial beats and topics.</p>
+    </div>
+</div>
+
+<!-- Add Category Form -->
+<div class="admin-card category-add-card">
+    <div class="admin-card-header">
+        <h3 class="admin-card-title">
+            <i class="fas fa-plus-circle"></i> Add New Category
+        </h3>
+    </div>
+    <div class="admin-card-body">
+        <form action="/admin/categories" method="POST" class="admin-form" id="addCategoryForm">
+            <div class="category-inline-form">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="categoryName">
+                        Category Name <span style="color: var(--primary-red);">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="categoryName" 
+                        name="name" 
+                        class="form-control" 
+                        placeholder="e.g. Investigative, Culture, Campus Life" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="categoryColor">
+                        Theme Color
+                    </label>
+                    <div class="color-picker-wrapper">
+                        <input 
+                            type="color" 
+                            id="categoryColor" 
+                            name="color" 
+                            value="#C41E3A" 
+                            class="form-control-color"
+                        >
+                        <span id="colorHexDisplay" style="font-size: 0.85rem; font-family: monospace; color: var(--text-muted);">#C41E3A</span>
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" class="btn btn-primary" style="height: 42px;">
+                        <i class="fas fa-plus"></i> Add Category
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Categories List Table -->
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3 class="admin-card-title">
+            <i class="fas fa-tags"></i> Existing Categories
+            <span style="font-size: 0.85rem; font-weight: 500; color: var(--text-muted); margin-left: 0.5rem;">
+                (<%= typeof categories !== 'undefined' && categories ? categories.length : 0 %>)
+            </span>
+        </h3>
+    </div>
+    <div class="admin-card-body" style="padding: 0;">
+        <% if (typeof categories !== 'undefined' && categories && categories.length > 0) { %>
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 70px;">Color</th>
+                            <th>Name</th>
+                            <th>Slug</th>
+                            <th>Articles Count</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% categories.forEach(function(category) { %>
+                            <tr>
+                                <td>
+                                    <span 
+                                        class="color-swatch" 
+                                        style="background-color: <%= category.color || '#C41E3A' %>;"
+                                        title="<%= category.color %>"
+                                    ></span>
+                                </td>
+                                <td style="font-weight: 600; color: var(--text-dark);">
+                                    <%= category.name %>
+                                </td>
+                                <td>
+                                    <code style="background-color: #F3F4F6; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.8rem; color: #4B5563;">
+                                        <%= category.slug %>
+                                    </code>
+                                </td>
+                                <td>
+                                    <span class="badge" style="background-color: #F3F4F6; color: var(--text-dark); border: 1px solid #E5E7EB;">
+                                        <%= typeof category.article_count !== 'undefined' ? category.article_count : 0 %> articles
+                                    </span>
+                                </td>
+                                <td style="text-align: right;">
+                                    <div class="actions-cell" style="justify-content: flex-end;">
+                                        <form 
+                                            action="/admin/categories/<%= category.id %>/delete" 
+                                            method="POST" 
+                                            class="delete-form"
+                                            data-confirm="Are you sure you want to delete the category '<%= category.name.replace(/"/g, '&quot;') %>'? Articles in this category may become uncategorized."
+                                            style="display: inline;"
+                                        >
+                                            <button type="submit" class="btn btn-sm btn-danger btn-icon" title="Delete Category">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } else { %>
+            <div class="empty-state">
+                <i class="fas fa-tags"></i>
+                <h3>No categories defined</h3>
+                <p>Add your first category above to begin classifying news articles.</p>
+            </div>
+        <% } %>
+    </div>
+</div>
