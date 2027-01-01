@@ -1,4 +1,12 @@
 <!-- Editorial Front Page — Complete Mockup Implementation -->
+<div class="ed-breaking-bar" role="region" aria-label="Breaking news">
+  <span class="ed-breaking-tag">BREAKING NEWS</span>
+  <span class="ed-breaking-sep" aria-hidden="true">|</span>
+  <a href="/article/<%= (carouselArticles && carouselArticles[0]) ? carouselArticles[0].slug : '' %>" class="ed-breaking-text">
+    <%= (carouselArticles && carouselArticles[0]) ? carouselArticles[0].title : 'CAS Student Council opens second-semester transparency and org budget review' %>
+  </a>
+  <span class="ed-breaking-time">· 4 min ago</span>
+</div>
 
 <!-- 1. Featured Lead Story Carousel -->
 <section class="ed-section ed-lead-section" aria-label="Featured stories">

@@ -1,60 +1,130 @@
-<!-- Article Reader — Focused 65ch Editorial Reading Experience -->
-<article class="ed-article">
-  <header class="ed-article-header">
-    <span class="ed-kicker">
-      <%= article.category_name || 'News' %><%= article.event_name ? ' · ' + article.event_name : '' %>
-    </span>
-    <h1 class="ed-article-title"><%= article.title %></h1>
-    <% if (article.excerpt) { %>
-      <p class="ed-article-deck">
-        <%= article.excerpt.replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %>
-      </p>
-    <% } %>
-    <div class="ed-article-byline-row">
-      <span class="ed-article-author-inline">By <%= article.byline || article.author_name || 'The Stripeline Staff' %></span>
-      <span class="ed-meta">
-        <%= article.published_at ? new Date(article.published_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '' %><%= article.read_time ? ' · ' + article.read_time : '' %>
-      </span>
-    </div>
-  </header>
-
-  <% if (article.is_demo) { %>
-    <div class="ed-demo-notice ed-demo-notice-article" role="note">
-      <span class="ed-demo-dot" aria-hidden="true"></span>
-      <span>Demo preview entry — replace copy and photography before publishing.</span>
-    </div>
+<!-- Article Reader Page (Matching Mockup Image 7) -->
+<div class="sec-breadcrumb">
+  <a href="/">Home</a> <span>›</span>
+  <a href="/<%= article.category_slug || 'news' %>"><%= article.category_name || 'News' %></a>
+  <% if (article.event_name) { %>
+    <span>›</span> <span><%= article.event_name %></span>
   <% } %>
+</div>
 
-  <!-- Inline Editorial Figure (Above/Leading Article Body) -->
-  <figure class="bp-inline-figure ed-article-figure">
-    <div class="bp-inline-photo-wrap">
-      <img
-        src="<%= article.image || '/images/demo-photo-1.svg' %>"
-        alt="<%= article.title %>"
-        class="bp-inline-photo"
-        decoding="async"
-      >
+<div class="sec-grid-8-4 art-page-grid">
+  <!-- Main 8-Col Article Reader -->
+  <article class="art-main">
+    <header class="art-header">
+      <span class="ed-kicker"><%= article.event_name || article.category_name || 'CAMPUS EVENTS' %></span>
+      <h1 class="ed-article-title"><%= article.title %></h1>
+      <% if (article.excerpt) { %>
+        <p class="ed-article-deck"><%= article.excerpt.replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %></p>
+      <% } %>
+      <div class="art-byline-bar">
+        <div class="art-author-chip">
+          <div class="art-avatar"><%= (article.byline || 'TS').slice(0, 2).toUpperCase() %></div>
+          <div>
+            <div class="art-author-name">By <%= article.byline || article.author_name || 'The Stripeline Staff' %></div>
+            <div class="ed-meta">STAFF WRITER</div>
+          </div>
+        </div>
+        <div class="ed-meta">
+          <span><%= article.published_at ? new Date(article.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() : 'DEC 30, 2026' %></span>
+          <% if (article.read_time) { %>
+            <span>·</span>
+            <span><%= article.read_time.toUpperCase() %></span>
+          <% } %>
+        </div>
+        <div class="art-share-icons" aria-label="Share article">
+          <span class="ed-meta">SHARE</span>
+          <button type="button" class="art-share-btn" onclick="navigator.clipboard?.writeText(location.href)" title="Copy link">🔗</button>
+          <a href="#site-footer" class="art-share-btn" title="Share on Facebook">f</a>
+          <a href="#site-footer" class="art-share-btn" title="Share via Email">✉</a>
+        </div>
+      </div>
+    </header>
+
+    <figure class="bp-inline-figure ed-article-figure">
+      <div class="bp-inline-photo-wrap">
+        <img src="<%= article.image || '/images/card-stc-1.jpg' %>" alt="<%= article.title %>" class="bp-inline-photo" decoding="async">
+      </div>
+      <figcaption class="bp-inline-caption">
+        <span>The College of Arts and Sciences (CAS) building at Xavier University – Ateneo de Cagayan.</span>
+        <span class="bp-photo-credit">PHOTO BY THE STRIPELINE FILE</span>
+      </figcaption>
+    </figure>
+
+    <div class="bp-article-content ed-article-prose">
+      <%- article.content %>
     </div>
-    <figcaption class="bp-inline-caption">
-      <span class="bp-photo-credit">Photo by [DEMO CREDIT] / The Stripeline</span>
-    </figcaption>
-  </figure>
 
-  <!-- Reading Column (60–75 characters per line) -->
-  <div class="bp-article-content ed-article-prose">
-    <%- article.content %>
+    <% if (article.pull_quote) { %>
+      <blockquote class="bp-pull-quote ed-article-quote">
+        <p>“<%= article.pull_quote %>”</p>
+        <cite class="ed-meta" style="margin-top: 8px;">— THE STRIPELINE EDITORIAL STATEMENT</cite>
+      </blockquote>
+    <% } %>
+
+    <div class="art-tags-row">
+      <span class="ed-meta">TAGS:</span>
+      <span class="art-tag">#CAS</span>
+      <span class="art-tag">#XavierAteneo</span>
+      <span class="art-tag">#TheStripeline</span>
+      <% if (article.event_name) { %>
+        <span class="art-tag">#<%= article.event_name.replace(/\s+/g, '') %></span>
+      <% } %>
+    </div>
+  </article>
+
+  <!-- Right 4-Col Sidebar: RELATED STORIES + MOST READ -->
+  <aside class="sec-col-rail">
+    <div class="sec-bar-head"><h3 class="sec-bar-title">RELATED STORIES</h3></div>
+    <div class="sec-thumb-list">
+      <% (relatedArticles || []).slice(0, 3).forEach(function(rel) { %>
+        <a href="/article/<%= rel.slug %>" class="sec-thumb-row">
+          <img src="<%= rel.image || '/images/card-quad-2.jpg' %>" alt="<%= rel.title %>" class="sec-thumb-img">
+          <div>
+            <h4 class="sec-thumb-title"><%= rel.title %></h4>
+            <span class="ed-meta"><%= rel.published_at ? new Date(rel.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() : 'DEC 28, 2026' %></span>
+          </div>
+        </a>
+      <% }); %>
+    </div>
+
+    <div class="sec-bar-head" style="margin-top: 32px;"><h3 class="sec-bar-title">MOST READ</h3></div>
+    <div class="fc-focus-list">
+      <% (mostRead || []).slice(0, 5).forEach(function(mr, idx) { %>
+        <a href="/article/<%= mr.slug %>" class="fc-focus-item">
+          <span class="ed-pick-num">0<%= idx + 1 %></span>
+          <div>
+            <h4 class="sec-ticker-title"><%= mr.title %></h4>
+          </div>
+        </a>
+      <% }); %>
+    </div>
+  </aside>
+</div>
+
+<!-- Bottom Full-Width Related Articles (3-Column Row) -->
+<section class="ed-section" style="margin-top: 40px;">
+  <div class="ed-ruled-heading">
+    <h2 class="ed-ruled-title">RELATED ARTICLES</h2>
+    <span class="ed-ruled-line" aria-hidden="true"></span>
   </div>
-
-  <% if (article.pull_quote) { %>
-    <blockquote class="bp-pull-quote ed-article-quote">
-      <p><%= article.pull_quote %></p>
-    </blockquote>
-  <% } %>
-
-  <footer class="ed-article-footer">
-    <div class="ed-meta">Published by The Stripeline Publication · Xavier University – Ateneo de Cagayan</div>
-    <% if (article.category_slug) { %>
-      <a href="/<%= article.category_slug %>" class="ed-section-link">← More in <%= article.category_name || article.category_slug %></a>
-    <% } %>
-  </footer>
-</article>
+  <div class="ed-grid-3">
+    <% (relatedArticles || []).slice(0, 3).forEach(function(rel) { %>
+      <article class="ed-story-col">
+        <a href="/article/<%= rel.slug %>" class="ed-story-link">
+          <div class="ed-story-media">
+            <img src="<%= rel.image || '/images/card-stc-3.jpg' %>" alt="<%= rel.title %>" class="ed-img" loading="lazy">
+          </div>
+          <div class="ed-story-body">
+            <span class="ed-kicker"><%= rel.category_name || 'NEWS' %></span>
+            <h3 class="ed-story-headline"><%= rel.title %></h3>
+            <p class="ed-story-deck"><%= (rel.excerpt || '').replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %></p>
+            <div class="ed-meta">
+              <span><%= rel.published_at ? new Date(rel.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() : 'DEC 27, 2026' %></span>
+              <% if (rel.read_time) { %><span>|</span><span><%= rel.read_time.toUpperCase() %></span><% } %>
+            </div>
+          </div>
+        </a>
+      </article>
+    <% }); %>
+  </div>
+</section>

@@ -1,0 +1,186 @@
+<!-- Sports Section Page (Matching Mockup Image 2) -->
+<div class="sec-mast-row sec-mast-sports">
+  <div class="sec-mast-left">
+    <h1 class="sec-mast-title">Sports</h1>
+    <span class="sec-mast-pipe" aria-hidden="true">|</span>
+    <span class="sec-mast-tagline">Campus sports, collegiate leagues, and the athletes of Xavier University.</span>
+  </div>
+  <div class="sec-jump-links">
+    <a href="#results">RESULTS</a>
+    <span>|</span>
+    <a href="#schedule">SCHEDULE</a>
+    <span>|</span>
+    <a href="#standings">STANDINGS</a>
+  </div>
+</div>
+
+<%
+  const leadSport = (sectionArticles && sectionArticles[0]) || null;
+  const sportSlug = leadSport ? leadSport.slug : 'cas-tigers-advance-in-xavier-ateneo-intramurals-basketball-and-volleyball-brackets';
+%>
+
+<div class="sec-grid-8-4">
+  <!-- Main 8-Col Sports Editorial -->
+  <div class="sec-col-main">
+    <article class="sec-lead-split">
+      <a href="/article/<%= sportSlug %>" class="sec-lead-img-wrap">
+        <img src="/images/sports-bball.jpg" alt="XU Basketball" class="ed-img">
+      </a>
+      <div class="sec-lead-text">
+        <span class="ed-kicker">SPORTS · XU ATHLETICS</span>
+        <a href="/article/<%= sportSlug %>"><h2 class="sec-lead-h2">XU Cardinals Open Season With Statement Win</h2></a>
+        <p class="ed-story-deck">The XU Cardinals started their collegiate campaign strong, outlasting the LDU Tigers, 84–72, in a packed XU Gym on Tuesday.</p>
+        <div class="ed-meta">
+          <span>The Stripeline Sports Desk</span>
+          <span>|</span>
+          <span>Jan 01, 2027</span>
+          <span>|</span>
+          <span>5 min read</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3-Col Sports Grid -->
+    <div class="ed-grid-3 sec-more-grid">
+      <article class="ed-story-col">
+        <a href="/article/<%= sportSlug %>" class="ed-story-link">
+          <div class="ed-story-media"><img src="/images/sports-vball.jpg" alt="Volleyball" class="ed-img" loading="lazy"></div>
+          <div class="ed-story-body">
+            <span class="ed-kicker">SPORTS · VOLLEYBALL</span>
+            <h3 class="ed-story-headline">Lady Cardinals Sweep Season Opener in Dominant Fashion</h3>
+            <p class="ed-story-deck">XU's women's volleyball team cruised to a straight-set victory, 25–18, 25–20, 25–16.</p>
+            <div class="ed-meta"><span>The Stripeline Sports Desk</span><span>|</span><span>Dec 30, 2026</span></div>
+          </div>
+        </a>
+      </article>
+      <article class="ed-story-col">
+        <a href="/article/<%= sportSlug %>" class="ed-story-link">
+          <div class="ed-story-media"><img src="/images/sports-track.jpg" alt="Track and Field" class="ed-img" loading="lazy"></div>
+          <div class="ed-story-body">
+            <span class="ed-kicker">SPORTS · TRACK &amp; FIELD</span>
+            <h3 class="ed-story-headline">XU Tracksters Secure Multiple Podium Finishes at Regional Meet</h3>
+            <p class="ed-story-deck">XU athletes bagged three golds and two silvers in the Northern Mindanao Collegiate Meet.</p>
+            <div class="ed-meta"><span>Sports Desk</span><span>|</span><span>Dec 29, 2026</span></div>
+          </div>
+        </a>
+      </article>
+      <article class="ed-story-col">
+        <a href="/article/<%= sportSlug %>" class="ed-story-link">
+          <div class="ed-story-media"><img src="/images/sports-esports.jpg" alt="Esports" class="ed-img" loading="lazy"></div>
+          <div class="ed-story-body">
+            <span class="ed-kicker">SPORTS · ESPORTS</span>
+            <h3 class="ed-story-headline">XU Esports Extends Win Streak to Five in Intercollegiate Series</h3>
+            <p class="ed-story-deck">The XU Esports team remained unstoppable after a 2–0 sweep against TSC.</p>
+            <div class="ed-meta"><span>The Stripeline Sports Desk</span><span>|</span><span>Dec 28, 2026</span></div>
+          </div>
+        </a>
+      </article>
+    </div>
+
+    <!-- Latest Sports Coverage (2x2 Thumb Grid) -->
+    <div class="ed-section-head ed-section-head-serif">
+      <h2 class="ed-section-title-serif">Latest Sports Coverage</h2>
+      <a href="/sports/xu-intramurals" class="ed-section-link">All Sports →</a>
+    </div>
+    <div class="sec-sports-2x2">
+      <a href="/article/<%= sportSlug %>" class="sec-thumb-row">
+        <img src="/images/sports-bball.jpg" alt="Basketball" class="sec-thumb-img">
+        <div>
+          <span class="ed-kicker">SPORTS · BASKETBALL</span>
+          <h4 class="sec-thumb-title">CAS Advances to Semis After Hard-Fought Win</h4>
+          <span class="ed-meta">Jan 01, 2027 | 3 min read</span>
+        </div>
+      </a>
+      <a href="/article/<%= sportSlug %>" class="sec-thumb-row">
+        <img src="/images/sports-vball.jpg" alt="Volleyball" class="sec-thumb-img">
+        <div>
+          <span class="ed-kicker">SPORTS · VOLLEYBALL</span>
+          <h4 class="sec-thumb-title">STC Secures Last Playoff Spot in Women's Division</h4>
+          <span class="ed-meta">Dec 31, 2026 | 2 min read</span>
+        </div>
+      </a>
+      <a href="/article/<%= sportSlug %>" class="sec-thumb-row">
+        <img src="/images/sports-track.jpg" alt="Athletics" class="sec-thumb-img">
+        <div>
+          <span class="ed-kicker">SPORTS · ATHLETICS</span>
+          <h4 class="sec-thumb-title">Student-Athletes Call for More Campus Training Facilities</h4>
+          <span class="ed-meta">Dec 29, 2026 | 4 min read</span>
+        </div>
+      </a>
+      <a href="/article/<%= sportSlug %>" class="sec-thumb-row">
+        <img src="/images/sports-esports.jpg" alt="Esports" class="sec-thumb-img">
+        <div>
+          <span class="ed-kicker">SPORTS · INTRAMURALS</span>
+          <h4 class="sec-thumb-title">CAS Tigers Dominate Interdepartmental Bracket</h4>
+          <span class="ed-meta">Dec 30, 2026 | 3 min read</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Right 4-Col Sports Widgets (Results, Schedule, Standings) -->
+  <aside class="sec-col-rail sec-sports-rail">
+    <!-- Latest Results -->
+    <div class="sp-widget" id="results">
+      <div class="sp-widget-head">
+        <span>LATEST RESULTS</span>
+        <span>DEC 31, 2026</span>
+      </div>
+      <div class="sp-widget-body">
+        <div class="sp-score-row">
+          <div class="sp-teams">
+            <div class="sp-team is-win"><span>XU</span><strong>84</strong></div>
+            <div class="sp-team"><span>LDU</span><span>72</span></div>
+          </div>
+          <span class="sp-status">FINAL</span>
+        </div>
+        <div class="sp-score-row">
+          <div class="sp-teams">
+            <div class="sp-team is-win"><span>STC</span><strong>67</strong></div>
+            <div class="sp-team"><span>CAS</span><span>61</span></div>
+          </div>
+          <span class="sp-status">FINAL</span>
+        </div>
+        <div class="sp-widget-foot"><a href="/sports/xu-intramurals">View All Results →</a></div>
+      </div>
+    </div>
+
+    <!-- Upcoming Games -->
+    <div class="sp-widget" id="schedule">
+      <div class="sp-widget-head"><span>UPCOMING GAMES</span></div>
+      <div class="sp-widget-body">
+        <div class="sp-game-item">
+          <span class="ed-kicker">JAN 03, 2027</span>
+          <div class="sp-match">XU <span>vs</span> STC</div>
+          <span class="ed-meta">4:00 PM | XU Gym</span>
+        </div>
+        <div class="sp-game-item">
+          <span class="ed-kicker">JAN 06, 2027</span>
+          <div class="sp-match">CAS <span>vs</span> TSC</div>
+          <span class="ed-meta">3:30 PM | STC Court</span>
+        </div>
+        <div class="sp-widget-foot"><a href="/sports/xu-intramurals">View Full Schedule →</a></div>
+      </div>
+    </div>
+
+    <!-- Standings -->
+    <div class="sp-widget" id="standings">
+      <div class="sp-widget-head"><span>SPORTS STANDINGS</span></div>
+      <div class="sp-widget-body">
+        <table class="sp-table">
+          <thead>
+            <tr><th>TEAM</th><th>W</th><th>L</th><th>PCT</th></tr>
+          </thead>
+          <tbody>
+            <tr class="is-top"><td>XU Cardinals</td><td>5</td><td>0</td><td>1.000</td></tr>
+            <tr><td>STC Lions</td><td>4</td><td>1</td><td>0.800</td></tr>
+            <tr><td>CAS Griffins</td><td>3</td><td>2</td><td>0.600</td></tr>
+            <tr><td>TSC Panthers</td><td>2</td><td>3</td><td>0.400</td></tr>
+            <tr><td>LDU Tigers</td><td>1</td><td>4</td><td>0.200</td></tr>
+          </tbody>
+        </table>
+        <div class="sp-widget-foot"><a href="/sports/xu-intramurals">View Full Standings →</a></div>
+      </div>
+    </div>
+  </aside>
+</div>

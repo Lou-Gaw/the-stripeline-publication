@@ -1,0 +1,129 @@
+<!-- Opinion Section Page (Matching Mockup Image 3) -->
+<div class="sec-mast-row sec-mast-sports">
+  <div class="sec-mast-left">
+    <h1 class="sec-mast-title">Opinion</h1>
+    <span class="sec-mast-pipe" aria-hidden="true">|</span>
+    <span class="sec-mast-tagline">Views, analysis, and arguments from The Stripeline community.</span>
+  </div>
+  <a href="#columnists" class="ed-kicker">— OUR COLUMNISTS ›</a>
+</div>
+
+<%
+  const opLead = (sectionArticles && sectionArticles[0]) || null;
+  const opSlug = opLead ? opLead.slug : 'this-is-not-a-christmas-present-why-campus-transparency-needs-year-round-vigilance';
+%>
+
+<!-- Top Split: B&W Editorial + From the Board Pull Quote -->
+<div class="sec-grid-8-4 op-hero-row">
+  <article class="sec-lead-split op-lead">
+    <a href="/article/<%= opSlug %>" class="sec-lead-img-wrap">
+      <img src="/images/opinion-xu.jpg" alt="Xavier University Editorial" class="ed-img op-bw-img">
+    </a>
+    <div class="sec-lead-text">
+      <span class="ed-kicker">EDITORIAL</span>
+      <a href="/article/<%= opSlug %>"><h2 class="sec-lead-h2">A Second Semester for Accountability</h2></a>
+      <p class="ed-story-deck">As the university opens a new semester, CAS must turn its commitments on transparency and student welfare into consistent, measurable action.</p>
+      <div class="ed-meta">
+        <span>THE STRIPELINE EDITORIAL BOARD</span>
+        <span>|</span>
+        <span>JAN 01, 2027</span>
+        <span>|</span>
+        <span>6 MIN READ</span>
+      </div>
+    </div>
+  </article>
+
+  <aside class="op-board-quote">
+    <span class="ed-kicker">FROM THE BOARD</span>
+    <div class="op-quote-mark">“</div>
+    <blockquote>A student-centered university is not built on promises, but on policies that are felt in everyday campus life.</blockquote>
+    <div class="op-quote-rule"></div>
+    <span class="op-quote-author">The Stripeline Editorial Board</span>
+  </aside>
+</div>
+
+<!-- Middle Split: Recent Opinion Essays + Our Columnists -->
+<div class="sec-grid-8-4">
+  <div class="sec-col-main">
+    <div class="ed-section-head ed-section-head-serif">
+      <h2 class="ed-section-title-serif">Recent Opinion Essays</h2>
+    </div>
+    <div class="ed-article-list">
+      <article class="ed-list-row">
+        <a href="/article/<%= opSlug %>" class="ed-list-link">
+          <div class="ed-list-media"><img src="/images/opinion-bw1.jpg" alt="Campus Perspective" class="ed-img op-bw-img" loading="lazy"></div>
+          <div class="ed-list-body">
+            <span class="ed-kicker">CAMPUS PERSPECTIVE</span>
+            <h3 class="ed-list-headline">Beyond Grades: Rethinking Student Success in CAS</h3>
+            <p class="ed-story-deck">Academic performance matters, but it is not the sole measure of a meaningful student life.</p>
+            <div class="ed-meta"><span>BY OPINION DESK</span><span>|</span><span>DEC 30, 2026</span><span>|</span><span>5 MIN READ</span></div>
+          </div>
+        </a>
+      </article>
+      <article class="ed-list-row">
+        <a href="/article/<%= opSlug %>" class="ed-list-link">
+          <div class="ed-list-media"><img src="/images/opinion-bw2.jpg" alt="Campus Spaces" class="ed-img op-bw-img" loading="lazy"></div>
+          <div class="ed-list-body">
+            <span class="ed-kicker">CULTURE &amp; CAMPUS LIFE</span>
+            <h3 class="ed-list-headline">The Quiet Value of Campus Spaces</h3>
+            <p class="ed-story-deck">From study corners to open grounds, these often-overlooked spaces shape how students learn, create, and belong.</p>
+            <div class="ed-meta"><span>BY OPINION DESK</span><span>|</span><span>DEC 28, 2026</span><span>|</span><span>4 MIN READ</span></div>
+          </div>
+        </a>
+      </article>
+      <article class="ed-list-row">
+        <a href="/article/<%= opSlug %>" class="ed-list-link">
+          <div class="ed-list-media"><img src="/images/opinion-xu.jpg" alt="Higher Education" class="ed-img op-bw-img" loading="lazy"></div>
+          <div class="ed-list-body">
+            <span class="ed-kicker">HIGHER EDUCATION</span>
+            <h3 class="ed-list-headline">Why Civic Engagement Still Matters</h3>
+            <p class="ed-story-deck">In a time of growing apathy, universities must continue to nurture students who are informed, involved, and willing to act.</p>
+            <div class="ed-meta"><span>BY EDITORIAL BOARD</span><span>|</span><span>DEC 26, 2026</span><span>|</span><span>6 MIN READ</span></div>
+          </div>
+        </a>
+      </article>
+    </div>
+  </div>
+
+  <!-- Our Columnists Rail -->
+  <aside class="sec-col-rail" id="columnists">
+    <div class="ed-section-head ed-section-head-serif">
+      <h2 class="ed-section-title-serif">Our Columnists</h2>
+    </div>
+    <div class="op-columnist-list">
+      <%
+        const columnists = [
+          ['Jade Jabonga', 'Opinion Editor', 'JJ'],
+          ['Justine Pomarin', 'Editorial Editor', 'JP'],
+          ['Marlon S. Taneo', 'Editor-in-Chief', 'MT'],
+          ['Lee Vincent T. Pardilla', 'Associate Editor', 'LP']
+        ];
+        columnists.forEach(function(col) {
+      %>
+        <a href="/about" class="op-col-row">
+          <div class="op-col-avatar"><%= col[2] %></div>
+          <div class="op-col-meta">
+            <strong><%= col[0] %></strong>
+            <span><%= col[1] %></span>
+          </div>
+          <span class="op-col-arrow">›</span>
+        </a>
+      <% }); %>
+    </div>
+  </aside>
+</div>
+
+<!-- Bottom Write for The Stripeline Callout -->
+<section class="op-cta-banner">
+  <div class="op-cta-quote">
+    <span class="op-quote-mark">“</span>
+    <p>Opinion is not division—it is a necessary part of a healthy university community.</p>
+  </div>
+  <div class="op-cta-action">
+    <div>
+      <h3>Write for The Stripeline</h3>
+      <p>Have a perspective on campus, society, or culture? Send us your opinion piece.</p>
+    </div>
+    <a href="/about" class="ed-btn-crimson">SUBMIT AN OPINION ›</a>
+  </div>
+</section>

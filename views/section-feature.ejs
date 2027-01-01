@@ -1,0 +1,153 @@
+<!-- Features & Culture Section Page (Matching Mockup Image 4) -->
+<div class="sec-mast-row">
+  <h1 class="sec-mast-title">Features &amp; Culture</h1>
+  <span class="sec-mast-tagline">In-depth stories, campus life, arts, and the culture that shapes our community.</span>
+</div>
+
+<%
+  const featLead = (sectionArticles && sectionArticles[0]) || null;
+  const featSlug = featLead ? featLead.slug : 'cas-undergraduate-research-colloquium-spotlights-northern-mindanao-fieldwork';
+%>
+
+<!-- Top Feature Hero -->
+<section class="ed-section">
+  <div class="ed-lead-grid">
+    <a href="/article/<%= featSlug %>" class="ed-lead-media">
+      <img src="/images/feature-campus.jpg" alt="Campus Life at Xavier University" class="ed-img">
+    </a>
+    <div class="ed-lead-content">
+      <span class="ed-kicker">FEATURES / CAMPUS LIFE</span>
+      <a href="/article/<%= featSlug %>"><h2 class="ed-lead-headline">More Than Classrooms: The Spaces That Keep Campus Life Alive</h2></a>
+      <p class="ed-lead-deck">From quiet study corners to open grounds, students share how campus spaces shape friendships, creativity, and a stronger sense of belonging.</p>
+      <div class="ed-meta">
+        <span>BY FEATURES DESK</span>
+        <span>|</span>
+        <span>DEC 30, 2026</span>
+        <span>|</span>
+        <span>8 MIN READ</span>
+      </div>
+      <div class="sec-red-bar"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Middle 8 / 4 Split: 3 Feature Rows + IN FOCUS & CULTURE PICKS -->
+<div class="sec-grid-8-4">
+  <div class="sec-col-main">
+    <div class="ed-article-list">
+      <article class="ed-list-row">
+        <a href="/article/<%= featSlug %>" class="ed-list-link">
+          <div class="ed-list-media"><img src="/images/feature-art.jpg" alt="Student Art Community" class="ed-img" loading="lazy"></div>
+          <div class="ed-list-body">
+            <span class="ed-kicker">FEATURES</span>
+            <h3 class="ed-list-headline">Inside the Student Art Community Keeping Creativity on Campus</h3>
+            <p class="ed-story-deck">A look at the student artists, collectives, and events that continue to give campus its vibrant creative scene.</p>
+            <div class="ed-meta"><span>BY FEATURES DESK</span><span>|</span><span>DEC 29, 2026</span><span>|</span><span>6 MIN READ</span></div>
+          </div>
+        </a>
+      </article>
+      <article class="ed-list-row">
+        <a href="/article/<%= featSlug %>" class="ed-list-link">
+          <div class="ed-list-media"><img src="/images/sports-vball.jpg" alt="Student Athletes" class="ed-img" loading="lazy"></div>
+          <div class="ed-list-body">
+            <span class="ed-kicker">FEATURES / PEOPLE</span>
+            <h3 class="ed-list-headline">Balancing the Court and the Classroom</h3>
+            <p class="ed-story-deck">How student-athletes at XU manage academics, training, and the pressure to perform in both.</p>
+            <div class="ed-meta"><span>BY THE STRIPELINE SPORTS DESK</span><span>|</span><span>DEC 28, 2026</span><span>|</span><span>7 MIN READ</span></div>
+          </div>
+        </a>
+      </article>
+      <article class="ed-list-row">
+        <a href="/article/<%= featSlug %>" class="ed-list-link">
+          <div class="ed-list-media"><img src="/images/feature-night.jpg" alt="Campus Nights" class="ed-img" loading="lazy"></div>
+          <div class="ed-list-body">
+            <span class="ed-kicker">CULTURE</span>
+            <h3 class="ed-list-headline">Campus Nights: A Growing Space for Student Expression</h3>
+            <p class="ed-story-deck">Food, music, and community—how student-led night markets have become a new cultural staple.</p>
+            <div class="ed-meta"><span>BY CULTURE DESK</span><span>|</span><span>DEC 27, 2026</span><span>|</span><span>5 MIN READ</span></div>
+          </div>
+        </a>
+      </article>
+    </div>
+  </div>
+
+  <!-- Right Rail: IN FOCUS + CULTURE PICKS -->
+  <aside class="sec-col-rail">
+    <div class="sec-bar-head"><h3 class="sec-bar-title">IN FOCUS</h3></div>
+    <div class="fc-focus-list">
+      <a href="/article/<%= featSlug %>" class="fc-focus-item">
+        <span class="ed-pick-num">01</span>
+        <div>
+          <h4 class="sec-ticker-title">The People Behind Campus Events</h4>
+          <span class="ed-meta">FEATURES · 5 MIN READ</span>
+        </div>
+      </a>
+      <a href="/article/<%= featSlug %>" class="fc-focus-item">
+        <span class="ed-pick-num">02</span>
+        <div>
+          <h4 class="sec-ticker-title">How Student Orgs Build Stronger Communities</h4>
+          <span class="ed-meta">CAMPUS LIFE · 6 MIN READ</span>
+        </div>
+      </a>
+      <a href="/article/<%= featSlug %>" class="fc-focus-item">
+        <span class="ed-pick-num">03</span>
+        <div>
+          <h4 class="sec-ticker-title">Preserving Local Culture Through Student Initiatives</h4>
+          <span class="ed-meta">CULTURE · 7 MIN READ</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="sec-bar-head" style="margin-top: 28px;"><h3 class="sec-bar-title">CULTURE PICKS</h3></div>
+    <div class="sec-thumb-list">
+      <a href="/multimedia" class="sec-thumb-row">
+        <img src="/images/card-quad-2.jpg" alt="Everyday Scenes" class="sec-thumb-img">
+        <div>
+          <h4 class="sec-thumb-title">In Photos: Everyday Scenes on Campus</h4>
+          <span class="ed-meta">MULTIMEDIA · 3 MIN READ</span>
+        </div>
+      </a>
+      <a href="/literary" class="sec-thumb-row">
+        <img src="/images/news-library.jpg" alt="Books" class="sec-thumb-img">
+        <div>
+          <h4 class="sec-thumb-title">Books Students Are Reading Now</h4>
+          <span class="ed-meta">LITERARY · 4 MIN READ</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+</div>
+
+<!-- Literary Strip -->
+<section class="ed-section fc-literary-band">
+  <div class="sec-mast-row">
+    <h2 class="fc-literary-title">Literary</h2>
+    <span class="sec-mast-tagline">Student writing, reflections, and creative works.</span>
+    <a href="/literary" class="ed-kicker">MORE IN LITERARY →</a>
+  </div>
+  <div class="fc-literary-grid">
+    <a href="/literary" class="fc-lit-photo"><img src="/images/literary-sunset.jpg" alt="On Belonging" class="ed-img"></a>
+    <div class="fc-lit-body">
+      <span class="ed-kicker">LITERARY</span>
+      <h3 class="ed-list-headline">On Belonging</h3>
+      <p class="ed-story-deck">A personal essay on home, campus, and the in-between spaces that shape who we are.</p>
+      <span class="ed-meta">BY LITERARY DESK | DEC 26, 2026 | 4 MIN READ</span>
+    </div>
+    <div class="fc-lit-quote">
+      <span class="op-quote-mark">“</span>
+      <p>Campus is not just a place to study. It is also a place to notice, to create, and to understand the world a little more deeply.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Crimson Newsletter Banner -->
+<section class="fc-newsletter">
+  <div>
+    <h3>Get the best of Features &amp; Culture</h3>
+    <p>Original stories, campus life, arts, and more—delivered to your inbox.</p>
+  </div>
+  <form class="fc-newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓';">
+    <input type="email" required placeholder="Enter your email" aria-label="Email address">
+    <button type="submit">Subscribe</button>
+  </form>
+</section>

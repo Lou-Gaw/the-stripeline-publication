@@ -208,9 +208,34 @@ router.get('/article/:slug', (req, res) => {
       return render404(res);
     }
 
+    const relatedArticles = db
+      .prepare(
+        `SELECT a.*, c.name AS category_name, c.slug AS category_slug, e.name AS event_name
+         FROM articles a
+         LEFT JOIN categories c ON a.category_id = c.id
+         LEFT JOIN events e ON a.event_id = e.id
+         WHERE a.is_published = 1 AND a.id != ?
+         ORDER BY a.published_at DESC
+         LIMIT 3`
+      )
+      .all(article.id);
+
+    const mostRead = db
+      .prepare(
+        `SELECT a.*, c.name AS category_name
+         FROM articles a
+         LEFT JOIN categories c ON a.category_id = c.id
+         WHERE a.is_published = 1
+         ORDER BY a.is_featured DESC, a.published_at DESC
+         LIMIT 5`
+      )
+      .all();
+
     res.render('article', {
       title: article.title,
-      article
+      article,
+      relatedArticles,
+      mostRead
     });
   } catch (err) {
     console.error('Error loading article:', err);
@@ -245,10 +270,43 @@ router.get('/:section', (req, res, next) => {
       )
       .all(category.id);
 
-    res.render('section', {
+    const sectionArticles = db
+      .prepare(
+        `SELECT a.*, c.name AS category_name, e.name AS event_name, u.display_name AS author_name
+         FROM articles a
+         LEFT JOIN categories c ON a.category_id = c.id
+         LEFT JOIN events e ON a.event_id = e.id
+         LEFT JOIN users u ON a.author_id = u.id
+         WHERE a.is_published = 1 AND a.category_id = ?
+         ORDER BY a.published_at DESC`
+      )
+      .all(category.id);
+
+    const latestAll = db
+      .prepare(
+        `SELECT a.*, c.name AS category_name, e.name AS event_name
+         FROM articles a
+         LEFT JOIN categories c ON a.category_id = c.id
+         LEFT JOIN events e ON a.event_id = e.id
+         WHERE a.is_published = 1
+         ORDER BY a.published_at DESC
+         LIMIT 6`
+      )
+      .all();
+
+    const dedicatedViews = {
+      news: 'section-news',
+      sports: 'section-sports',
+      opinion: 'section-opinion',
+      feature: 'section-feature'
+    };
+
+    res.render(dedicatedViews[sectionSlug] || 'section', {
       title: category.name,
       category,
-      events
+      events,
+      sectionArticles,
+      latestAll
     });
   } catch (err) {
     console.error('Error loading section:', err);
