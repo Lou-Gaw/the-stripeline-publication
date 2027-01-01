@@ -1,27 +1,39 @@
-<!-- Section Landing: 2x2 Event / Category Grid (PDF pages 3 & 17) -->
-<section class="bp-section">
+<!-- Section Landing: Clean Editorial 2-Column Event/Beat Grid -->
+<section class="ed-section" aria-labelledby="section-title">
+  <div class="ed-section-head">
+    <h1 class="ed-page-title" id="section-title"><%= category.name %></h1>
+    <span class="ed-meta"><%= events ? events.length : 0 %> beats &amp; coverages</span>
+  </div>
+
   <% if (events && events.length > 0) { %>
-    <div class="bp-events-grid">
+    <div class="ed-events-grid">
       <% events.forEach(function(ev) { %>
-        <a href="/<%= category.slug %>/<%= ev.slug %>" class="bp-event-card">
-          <div class="bp-tile bp-tile-event">
-            <% if (ev.cover_image) { %>
-              <img src="<%= ev.cover_image %>" alt="<%= ev.name %>" class="bp-tile-img">
-            <% } %>
-            <div class="bp-tile-overlay">
-              <span class="bp-tile-kicker">EVENT / CATEGORY</span>
-              <span class="bp-tile-title"><%= ev.name %></span>
+        <article class="ed-event-item">
+          <a href="/<%= category.slug %>/<%= ev.slug %>" class="ed-story-link">
+            <div class="ed-event-media">
+              <% if (ev.cover_image) { %>
+                <img src="<%= ev.cover_image %>" alt="<%= ev.name %>" class="ed-img" loading="lazy" decoding="async">
+              <% } %>
             </div>
-          </div>
-          <p class="bp-event-desc">
-            <%= ev.description || 'A brief description of the event and its related articles and media coverage.' %>
-          </p>
-        </a>
+            <div class="ed-story-body">
+              <span class="ed-kicker"><%= category.name %> · Beat</span>
+              <h2 class="ed-story-headline"><%= ev.name %></h2>
+              <p class="ed-story-deck">
+                <%= (ev.description || 'Coverage and related campus reporting.').replace('[DEMO PREVIEW] ', '') %>
+              </p>
+              <div class="ed-meta">
+                <span><%= ev.article_count || 0 %> <%= (ev.article_count === 1) ? 'story' : 'stories' %></span>
+                <span aria-hidden="true">·</span>
+                <span>Explore →</span>
+              </div>
+            </div>
+          </a>
+        </article>
       <% }); %>
     </div>
   <% } else { %>
     <div class="bp-empty-state">
-      <p>No events or categories have been added to <%= category.name %> yet.</p>
+      <p>No beats or coverages have been added to <%= category.name %> yet.</p>
     </div>
   <% } %>
 </section>

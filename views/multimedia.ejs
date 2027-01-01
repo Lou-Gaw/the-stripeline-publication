@@ -1,60 +1,52 @@
-<!-- Multimedia Page: Event Category + 3 Pics (2x2) + Large Video Block (PDF page 7) -->
-<section class="bp-section bp-multimedia">
-  <div class="bp-multimedia-grid">
-    <!-- Top-Left: Event Category Tile -->
+<!-- Multimedia Page: Clean Photo Gallery + Dark Editorial Video Reel -->
+<section class="ed-section" aria-labelledby="multimedia-heading">
+  <div class="ed-section-head">
+    <h1 class="ed-page-title" id="multimedia-heading">Multimedia</h1>
     <% if (featuredEvent && featuredEvent.category_slug) { %>
-      <a href="/<%= featuredEvent.category_slug %>/<%= featuredEvent.slug %>" class="bp-tile bp-tile-media">
-        <% if (featuredEvent.cover_image) { %>
-          <img src="<%= featuredEvent.cover_image %>" alt="<%= featuredEvent.name %>" class="bp-tile-img">
-        <% } %>
-        <div class="bp-tile-overlay">
-          <span class="bp-demo-badge">[DEMO MEDIA — REPLACE WITH OFFICIAL XU/STRIPELINE PHOTOS]</span>
-          <span class="bp-tile-kicker">EVENT CATEGORY</span>
-          <span class="bp-tile-title">EX: <%= featuredEvent.name %></span>
-        </div>
-      </a>
-    <% } else { %>
-      <div class="bp-tile bp-tile-media">
-        <div class="bp-tile-overlay">
-          <span class="bp-tile-kicker">EVENT CATEGORY</span>
-          <span class="bp-tile-title">EX: TXC</span>
-        </div>
-      </div>
+      <a href="/<%= featuredEvent.category_slug %>/<%= featuredEvent.slug %>" class="ed-section-link">Featured Beat: <%= featuredEvent.name %> →</a>
     <% } %>
+  </div>
 
-    <!-- 3 Pics Tiles -->
+  <div class="ed-photo-grid">
     <%
       const fallbackPics = [
-        { src: '/images/demo-photo-1.svg', caption: 'STC Building & CAS Quadrangle — Photo by [DEMO CREDIT] / The Stripeline' },
-        { src: '/images/demo-photo-2.svg', caption: 'Room 214 Newsroom Desk — Photo by [DEMO CREDIT] / The Stripeline' },
-        { src: '/images/demo-photo-3.svg', caption: 'XU Covered Courts & CAS Tigers — Photo by [DEMO CREDIT] / The Stripeline' }
+        { src: '/images/demo-photo-1.svg', title: 'STC Building & CAS Quadrangle', credit: 'Photo by [DEMO CREDIT] / The Stripeline' },
+        { src: '/images/demo-photo-2.svg', title: 'Room 214 Newsroom Desk', credit: 'Photo by [DEMO CREDIT] / The Stripeline' },
+        { src: '/images/demo-photo-3.svg', title: 'XU Covered Courts & CAS Tigers', credit: 'Photo by [DEMO CREDIT] / The Stripeline' }
       ];
       for (let i = 0; i < 3; i++) {
         const pic = photos && photos[i];
         const imgSrc = pic && pic.filename
           ? (pic.filename.startsWith('/') ? pic.filename : '/uploads/' + pic.filename)
           : fallbackPics[i].src;
-        const caption = pic && pic.caption ? pic.caption : fallbackPics[i].caption;
+        const caption = pic && pic.caption
+          ? pic.caption.replace(' [DEMO MEDIA — REPLACE WITH OFFICIAL XU/STRIPELINE PHOTOS]', '')
+          : fallbackPics[i].title + ' — ' + fallbackPics[i].credit;
     %>
-      <div class="bp-tile bp-tile-media bp-tile-photo-card">
-        <img src="<%= imgSrc %>" alt="<%= caption %>" class="bp-tile-img bp-tile-img-bright">
-        <div class="bp-tile-caption"><%= caption %></div>
-      </div>
+      <figure class="ed-photo-figure">
+        <div class="ed-story-media">
+          <img src="<%= imgSrc %>" alt="<%= caption %>" class="ed-img" loading="lazy" decoding="async">
+        </div>
+        <figcaption class="ed-photo-caption">
+          <span class="ed-kicker">Campus Photo 0<%= i + 1 %></span>
+          <p class="ed-meta"><%= caption %></p>
+        </figcaption>
+      </figure>
     <% } %>
   </div>
+</section>
 
-  <!-- Large Centred Playable Video Block -->
-  <div class="bp-video-player bp-tile-video-large" id="bpMultimediaVideo">
+<!-- Playable Video Reel -->
+<section class="ed-section ed-media-band" aria-labelledby="reel-heading">
+  <div class="ed-section-head ed-section-head-dark">
+    <h2 class="ed-section-title" id="reel-heading">Featured Campus Reel</h2>
+    <span class="ed-meta" style="color: #a8a8a8;">04:10 · XU–Ateneo CAS</span>
+  </div>
+
+  <div class="bp-video-player" id="bpMultimediaVideo">
     <div class="bp-rec-badge" aria-hidden="true">
-      <span class="bp-rec-corner bp-rec-tl"></span>
-      <span class="bp-rec-corner bp-rec-tr"></span>
       <span class="bp-rec-dot"></span>
-      <span class="bp-rec-text">REC</span>
-      <span class="bp-rec-corner bp-rec-bl"></span>
-      <span class="bp-rec-corner bp-rec-br"></span>
-    </div>
-    <div class="bp-video-top-bar">
-      <div class="bp-video-top-fill"></div>
+      <span class="bp-rec-text">REC · TXC &amp; CASS EVENTS</span>
     </div>
 
     <div class="bp-video-stage">
@@ -62,9 +54,9 @@
         <video controls poster="/images/demo-video-poster.svg" class="bp-video-el" src="<%= video.filename.startsWith('/') ? video.filename : '/uploads/' + video.filename %>"></video>
       <% } else { %>
         <div class="bp-demo-video-wrap" data-demo-player>
-          <img src="/images/demo-video-poster.svg" alt="TXC & CASS Events Reel Poster" class="bp-demo-poster">
-          <canvas class="bp-demo-canvas" width="800" height="450" aria-label="Demo campus highlights video"></canvas>
-          <button type="button" class="bp-demo-play-overlay" aria-label="Play Demo Video">▶ PLAY DEMO REEL (04:10)</button>
+          <img src="/images/demo-video-poster.svg" alt="TXC & CASS Events Reel Poster" class="bp-demo-poster" loading="lazy" decoding="async">
+          <canvas class="bp-demo-canvas" width="960" height="540" aria-label="Demo campus highlights video"></canvas>
+          <button type="button" class="bp-demo-play-overlay" aria-label="Play Demo Video">▶ Play Reel (04:10)</button>
         </div>
       <% } %>
     </div>
@@ -76,9 +68,6 @@
           <div class="bp-progress-fill" data-progress-fill style="width: 28%;"></div>
         </div>
         <span>04:10</span>
-      </div>
-      <div class="bp-video-meta-line">
-        TXC &amp; CASS Events Highlights • [DEMO MEDIA — REPLACE WITH OFFICIAL XU/STRIPELINE VIDEO]
       </div>
     </div>
   </div>

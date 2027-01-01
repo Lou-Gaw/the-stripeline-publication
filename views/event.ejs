@@ -1,41 +1,44 @@
-<!-- Event Article List: Stacked Picture + Headline + Brief Description Rows (PDF pages 4 & 18) -->
-<section class="bp-section">
-  <div class="bp-event-header">
-    <a href="/<%= category.slug %>" class="bp-breadcrumb">← <%= category.name %></a>
-    <h1 class="bp-page-heading"><%= event.name %></h1>
+<!-- Event / Beat Article List: Hairline-Separated Editorial Rows -->
+<section class="ed-section" aria-labelledby="event-heading">
+  <div class="ed-section-head">
+    <div class="ed-breadcrumb-stack">
+      <a href="/<%= category.slug %>" class="ed-kicker">← <%= category.name %></a>
+      <h1 class="ed-page-title" id="event-heading"><%= event.name %></h1>
+    </div>
+    <span class="ed-meta"><%= articles ? articles.length : 0 %> <%= (articles && articles.length === 1) ? 'article' : 'articles' %></span>
   </div>
 
   <% if (articles && articles.length > 0) { %>
-    <div class="bp-article-rows">
+    <div class="ed-article-list">
       <% articles.forEach(function(art) { %>
-        <a href="/article/<%= art.slug %>" class="bp-article-row">
-          <div class="bp-tile bp-tile-row-pic">
-            <% if (art.image) { %>
-              <img src="<%= art.image %>" alt="<%= art.title %>" class="bp-tile-img">
-            <% } else { %>
-              <span class="bp-tile-label">ARTICLE PICTURE</span>
-            <% } %>
-          </div>
-          <div class="bp-article-row-body">
-            <% if (art.is_demo) { %>
-              <div class="bp-demo-badge bp-demo-badge-inline">[DEMO PREVIEW — REPLACE BEFORE PUBLISHING]</div>
-            <% } %>
-            <h2 class="bp-row-headline"><%= art.title %></h2>
-            <p class="bp-row-desc">
-              <%= art.excerpt || 'A brief description of the article.' %>
-            </p>
-            <% if (art.byline || art.read_time) { %>
-              <p class="bp-row-meta">
-                <%= art.byline ? 'By ' + art.byline : '' %><%= (art.byline && art.read_time) ? ' • ' : '' %><%= art.read_time || '' %>
+        <article class="ed-list-row">
+          <a href="/article/<%= art.slug %>" class="ed-list-link">
+            <div class="ed-list-media">
+              <% if (art.image) { %>
+                <img src="<%= art.image %>" alt="<%= art.title %>" class="ed-img" loading="lazy" decoding="async">
+              <% } %>
+            </div>
+            <div class="ed-list-body">
+              <span class="ed-kicker"><%= category.name %> · <%= event.name %></span>
+              <h2 class="ed-list-headline"><%= art.title %></h2>
+              <p class="ed-story-deck">
+                <%= (art.excerpt || 'A brief description of the article.').replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %>
               </p>
-            <% } %>
-          </div>
-        </a>
+              <div class="ed-meta">
+                <span>By <%= art.byline || art.author_name || 'The Stripeline Staff' %></span>
+                <% if (art.read_time) { %>
+                  <span aria-hidden="true">·</span>
+                  <span><%= art.read_time %></span>
+                <% } %>
+              </div>
+            </div>
+          </a>
+        </article>
       <% }); %>
     </div>
   <% } else { %>
     <div class="bp-empty-state">
-      <p>No published articles in <%= event.name %> yet. [CLIENT COPY: Add articles via /admin.]</p>
+      <p>No published articles in <%= event.name %> yet.</p>
     </div>
   <% } %>
 </section>
