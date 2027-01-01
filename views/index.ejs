@@ -20,13 +20,7 @@
           >
             <div class="ed-lead-grid">
               <a href="/article/<%= item.slug %>" class="ed-lead-media">
-                <img
-                  src="<%= idx === 0 ? '/images/hero-stc.jpg' : (item.image || '/images/hero-stc.jpg') %>"
-                  alt="<%= item.title %>"
-                  class="ed-img"
-                  decoding="async"
-                  <%= idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"' %>
-                >
+                <div class="ed-photo-placeholder" aria-hidden="true"><span>IMAGE</span></div>
               </a>
               <div class="ed-lead-content">
                 <span class="ed-kicker"><%= item.category_name || 'News' %><%= item.event_name ? ' · ' + item.event_name : '' %></span>
@@ -102,7 +96,7 @@
       <article class="ed-story-col">
         <a href="/article/<%= item.slug %>" class="ed-story-link">
           <div class="ed-story-media">
-            <img src="<%= cardPhotos[idx] || item.image || '/images/card-stc-1.jpg' %>" alt="<%= item.title %>" class="ed-img" loading="lazy" decoding="async">
+            <div class="ed-photo-placeholder" aria-hidden="true"><span>IMAGE</span></div>
           </div>
           <div class="ed-story-body">
             <span class="ed-kicker"><%= item.category_name || 'News' %><%= item.event_name ? ' · ' + item.event_name : '' %></span>

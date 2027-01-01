@@ -14,9 +14,7 @@
         <article class="ed-list-row">
           <a href="/article/<%= art.slug %>" class="ed-list-link">
             <div class="ed-list-media">
-              <% if (art.image) { %>
-                <img src="<%= art.image %>" alt="<%= art.title %>" class="ed-img" loading="lazy" decoding="async">
-              <% } %>
+              <div class="ed-photo-placeholder" aria-hidden="true"><span>IMAGE</span></div>
             </div>
             <div class="ed-list-body">
               <span class="ed-kicker"><%= category.name %> · <%= event.name %></span>

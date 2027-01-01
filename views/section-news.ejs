@@ -17,7 +17,7 @@
     <% if (newsLead) { %>
       <article class="sec-lead-split">
         <a href="/article/<%= newsLead.slug %>" class="sec-lead-img-wrap">
-          <img src="/images/card-stc-1.jpg" alt="<%= newsLead.title %>" class="ed-img" fetchpriority="high" decoding="async">
+          <div class="ed-photo-placeholder" aria-hidden="true"><span>IMAGE</span></div>
         </a>
         <div class="sec-lead-text">
           <div class="sec-red-bar" aria-hidden="true"></div>
@@ -43,7 +43,7 @@
           <article class="ed-story-col">
             <a href="/article/<%= item.slug %>" class="ed-story-link">
               <div class="ed-story-media">
-                <img src="<%= morePhotos[idx] || '/images/card-stc-1.jpg' %>" alt="<%= item.title %>" class="ed-img" loading="lazy" decoding="async">
+                <div class="ed-photo-placeholder" aria-hidden="true"><span>IMAGE</span></div>
               </div>
               <div class="ed-story-body">
                 <span class="ed-kicker">NEWS / <%= item.event_name || 'CAMPUS' %></span>
@@ -101,7 +101,7 @@
         %>
           <a href="/news/<%= ev.slug %>" class="sec-thumb-row">
             <div class="sec-thumb-frame">
-              <img src="<%= imgs[i] || '/images/card-stc-1.jpg' %>" alt="<%= ev.name %>" class="ed-img" loading="lazy" decoding="async">
+              <div class="ed-photo-placeholder" aria-hidden="true"><span>IMAGE</span></div>
             </div>
             <div class="sec-thumb-body">
               <span class="ed-kicker">CAMPUS · DEC <%= 26 - i %>, 2026</span>
@@ -120,7 +120,7 @@
       </div>
       <a href="/feature" class="sec-infocus-card">
         <div class="sec-infocus-frame">
-          <img src="/images/news-library.jpg" alt="Inside CAS" class="ed-img" loading="lazy" decoding="async">
+          <div class="ed-photo-placeholder" aria-hidden="true"><span>IMAGE</span></div>
         </div>
         <div class="sec-infocus-body">
           <span class="ed-kicker">FEATURES</span>

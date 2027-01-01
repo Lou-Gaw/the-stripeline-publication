@@ -42,7 +42,7 @@
 
     <figure class="bp-inline-figure ed-article-figure">
       <div class="bp-inline-photo-wrap">
-        <img src="<%= article.image || '/images/card-stc-1.jpg' %>" alt="<%= article.title %>" class="bp-inline-photo" decoding="async">
+        <div class="ed-photo-placeholder" aria-hidden="true"><span>IMAGE</span></div>
       </div>
       <figcaption class="bp-inline-caption">
         <span>The College of Arts and Sciences (CAS) building at Xavier University – Ateneo de Cagayan.</span>
@@ -78,7 +78,7 @@
     <div class="sec-thumb-list">
       <% (relatedArticles || []).slice(0, 3).forEach(function(rel) { %>
         <a href="/article/<%= rel.slug %>" class="sec-thumb-row">
-          <img src="<%= rel.image || '/images/card-quad-2.jpg' %>" alt="<%= rel.title %>" class="sec-thumb-img">
+          <div class="sec-thumb-frame"><div class="ed-photo-placeholder" aria-hidden="true"><span>IMAGE</span></div></div>
           <div>
             <h4 class="sec-thumb-title"><%= rel.title %></h4>
             <span class="ed-meta"><%= rel.published_at ? new Date(rel.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() : 'DEC 28, 2026' %></span>
@@ -112,7 +112,7 @@
       <article class="ed-story-col">
         <a href="/article/<%= rel.slug %>" class="ed-story-link">
           <div class="ed-story-media">
-            <img src="<%= rel.image || '/images/card-stc-3.jpg' %>" alt="<%= rel.title %>" class="ed-img" loading="lazy">
+            <div class="ed-photo-placeholder" aria-hidden="true"><span>IMAGE</span></div>
           </div>
           <div class="ed-story-body">
             <span class="ed-kicker"><%= rel.category_name || 'NEWS' %></span>

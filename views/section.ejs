@@ -11,9 +11,7 @@
         <article class="ed-event-item">
           <a href="/<%= category.slug %>/<%= ev.slug %>" class="ed-story-link">
             <div class="ed-event-media">
-              <% if (ev.cover_image) { %>
-                <img src="<%= ev.cover_image %>" alt="<%= ev.name %>" class="ed-img" loading="lazy" decoding="async">
-              <% } %>
+              <div class="ed-photo-placeholder" aria-hidden="true"><span>IMAGE</span></div>
             </div>
             <div class="ed-story-body">
               <span class="ed-kicker"><%= category.name %> · Beat</span>

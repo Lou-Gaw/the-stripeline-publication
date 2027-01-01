@@ -25,7 +25,7 @@
     %>
       <figure class="ed-photo-figure">
         <div class="ed-story-media">
-          <img src="<%= imgSrc %>" alt="<%= caption %>" class="ed-img" loading="lazy" decoding="async">
+          <div class="ed-photo-placeholder" aria-hidden="true"><span>IMAGE</span></div>
         </div>
         <figcaption class="ed-photo-caption">
           <span class="ed-kicker">Campus Photo 0<%= i + 1 %></span>
@@ -53,8 +53,8 @@
       <% if (video && video.filename && video.mime_type && video.mime_type.startsWith('video/')) { %>
         <video controls poster="/images/demo-video-poster.svg" class="bp-video-el" src="<%= video.filename.startsWith('/') ? video.filename : '/uploads/' + video.filename %>"></video>
       <% } else { %>
-        <div class="bp-demo-video-wrap" data-demo-player>
-          <img src="/images/demo-video-poster.svg" alt="TXC & CASS Events Reel Poster" class="bp-demo-poster" loading="lazy" decoding="async">
+        <div class="bp-demo-video-wrap ed-cinema-stage" data-demo-player>
+          <img src="/images/stripeline-logo.png" alt="" class="ed-cinema-watermark" aria-hidden="true">
           <canvas class="bp-demo-canvas" width="960" height="540" aria-label="Demo campus highlights video"></canvas>
           <button type="button" class="bp-demo-play-overlay" aria-label="Play Demo Video">▶ Play Reel (04:10)</button>
         </div>
