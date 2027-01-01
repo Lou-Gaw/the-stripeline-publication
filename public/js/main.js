@@ -1,7 +1,7 @@
 // The Stripeline Publication — Blueprint Client Interactions
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Mobile "=" Hamburger Menu Toggle
+  // 1. Mobile "=" Hamburger Menu Toggle + Utility Search Bar Toggle
   const menuToggle = document.getElementById('bpMenuToggle');
   const mobileDrawer = document.getElementById('bpMobileDrawer');
 
@@ -14,6 +14,35 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         mobileDrawer.removeAttribute('hidden');
         menuToggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+
+  const searchToggle = document.getElementById('bpSearchToggle');
+  const searchBar = document.getElementById('bpSearchBar');
+  if (searchToggle && searchBar) {
+    searchToggle.addEventListener('click', () => {
+      const isOpen = !searchBar.hasAttribute('hidden');
+      if (isOpen) {
+        searchBar.setAttribute('hidden', '');
+        searchToggle.setAttribute('aria-expanded', 'false');
+      } else {
+        searchBar.removeAttribute('hidden');
+        searchToggle.setAttribute('aria-expanded', 'true');
+        const input = searchBar.querySelector('input');
+        if (input) input.focus();
+      }
+    });
+  }
+
+  const fsBtn = document.getElementById('bpFullscreenBtn');
+  const playerWrap = document.getElementById('bpVideoPlayer');
+  if (fsBtn && playerWrap) {
+    fsBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        playerWrap.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
       }
     });
   }

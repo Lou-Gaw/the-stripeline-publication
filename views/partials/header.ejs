@@ -6,7 +6,19 @@
       <div class="bp-utility-links">
         <a href="/about">About</a>
         <a href="#site-footer">Contact</a>
+        <button type="button" class="bp-search-toggle" id="bpSearchToggle" aria-label="Search articles" aria-expanded="false" aria-controls="bpSearchBar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
       </div>
+    </div>
+    <div class="bp-search-bar" id="bpSearchBar" hidden>
+      <form action="/search" method="GET" class="bp-search-form" role="search">
+        <input type="search" name="q" placeholder="Search campus stories, events, or authors..." aria-label="Search stories" class="bp-search-input" required>
+        <button type="submit" class="bp-search-submit">Search</button>
+      </form>
     </div>
   </div>
 

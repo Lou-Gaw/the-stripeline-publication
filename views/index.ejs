@@ -1,4 +1,4 @@
-<!-- Editorial Front Page — Clean Broadsheet Layout -->
+<!-- Editorial Front Page — Complete Mockup Implementation -->
 
 <!-- 1. Featured Lead Story Carousel -->
 <section class="ed-section ed-lead-section" aria-label="Featured stories">
@@ -12,15 +12,13 @@
           >
             <div class="ed-lead-grid">
               <a href="/article/<%= item.slug %>" class="ed-lead-media">
-                <% if (item.image) { %>
-                  <img
-                    src="<%= item.image %>"
-                    alt="<%= item.title %>"
-                    class="ed-img"
-                    decoding="async"
-                    <%= idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"' %>
-                  >
-                <% } %>
+                <img
+                  src="<%= idx === 0 ? '/images/hero-stc.jpg' : (item.image || '/images/hero-stc.jpg') %>"
+                  alt="<%= item.title %>"
+                  class="ed-img"
+                  decoding="async"
+                  <%= idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"' %>
+                >
               </a>
               <div class="ed-lead-content">
                 <span class="ed-kicker"><%= item.category_name || 'News' %><%= item.event_name ? ' · ' + item.event_name : '' %></span>
@@ -31,14 +29,20 @@
                   <%= (item.excerpt || 'A lead or short description of what the article is about.').replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %>
                 </p>
                 <div class="ed-meta">
-                  <span><%= item.byline || 'The Stripeline News Desk' %></span>
+                  <span class="ed-meta-item">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <%= item.byline || 'The Stripeline News Desk' %>
+                  </span>
                   <% if (item.published_at) { %>
                     <span aria-hidden="true">|</span>
                     <span><%= new Date(item.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></span>
                   <% } %>
                   <% if (item.read_time) { %>
                     <span aria-hidden="true">|</span>
-                    <span><%= item.read_time %></span>
+                    <span class="ed-meta-item">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                      <%= item.read_time %>
+                    </span>
                   <% } %>
                 </div>
                 <div class="ed-lead-cta-wrap">
@@ -83,17 +87,14 @@
 
   <div class="ed-grid-3">
     <%
-      const leadSlug = (carouselArticles && carouselArticles[0]) ? carouselArticles[0].slug : null;
-      const nonLead = (recentArticles || []).filter(function(a) { return a.slug !== leadSlug; });
-      const latestDisplay = nonLead.length >= 3 ? nonLead.slice(0, 3) : (recentArticles || []).slice(0, 3);
-      latestDisplay.forEach(function(item) {
+      const cardPhotos = ['/images/card-stc-1.jpg', '/images/card-quad-2.jpg', '/images/card-stc-3.jpg'];
+      const latestDisplay = (recentArticles || []).slice(0, 3);
+      latestDisplay.forEach(function(item, idx) {
     %>
       <article class="ed-story-col">
         <a href="/article/<%= item.slug %>" class="ed-story-link">
           <div class="ed-story-media">
-            <% if (item.image) { %>
-              <img src="<%= item.image %>" alt="<%= item.title %>" class="ed-img" loading="lazy" decoding="async">
-            <% } %>
+            <img src="<%= cardPhotos[idx] || item.image || '/images/card-stc-1.jpg' %>" alt="<%= item.title %>" class="ed-img" loading="lazy" decoding="async">
           </div>
           <div class="ed-story-body">
             <span class="ed-kicker"><%= item.category_name || 'News' %><%= item.event_name ? ' · ' + item.event_name : '' %></span>
@@ -102,7 +103,10 @@
               <%= (item.excerpt || 'A brief description of the article.').replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %>
             </p>
             <div class="ed-meta">
-              <span><%= item.byline || 'Stripeline Staff' %></span>
+              <span class="ed-meta-item">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <%= item.byline || 'Stripeline Staff' %>
+              </span>
               <% if (item.published_at) { %>
                 <span aria-hidden="true">|</span>
                 <span><%= new Date(item.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></span>
@@ -160,7 +164,7 @@
           <div class="ed-cinema-center">
             <button type="button" class="bp-demo-play-overlay ed-cinema-play" aria-label="Play Demo Video">▶</button>
             <div class="ed-cinema-heading">TXC &amp; CAS EVENTS REEL (04:10)</div>
-            <div class="ed-cinema-sub">Xavier University · Ateneo de Cagayan · Multimedia Highlights</div>
+            <div class="ed-cinema-sub">Events · Transcendence · Ateneo de Cagayan · Multimedia Highlights</div>
           </div>
           <canvas class="bp-demo-canvas" width="960" height="540" aria-label="Demo campus highlights video"></canvas>
         </div>
@@ -174,6 +178,15 @@
       <span class="ed-cinema-time" id="bpTimeTotal">4:10</span>
       <div class="bp-progress-track">
         <div class="bp-progress-fill" data-progress-fill style="width: 18%;"></div>
+      </div>
+      <div class="ed-cinema-right-btns">
+        <button type="button" class="ed-cinema-icon-btn" id="bpMuteBtn" title="Mute / Unmute" aria-label="Mute or Unmute">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        </button>
+        <button type="button" class="ed-cinema-icon-btn" title="Captions" aria-label="Toggle Captions">CC</button>
+        <button type="button" class="ed-cinema-icon-btn" id="bpFullscreenBtn" title="Fullscreen" aria-label="Fullscreen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+        </button>
       </div>
     </div>
   </div>

@@ -116,6 +116,37 @@ router.get('/multimedia', (req, res) => {
   }
 });
 
+// GET /search - Search published articles
+router.get('/search', (req, res) => {
+  try {
+    const query = (req.query.q || '').trim();
+    const like = `%${query}%`;
+    const results = query
+      ? db
+          .prepare(
+            `SELECT a.*, c.name AS category_name, e.name AS event_name, u.display_name AS author_name
+             FROM articles a
+             LEFT JOIN categories c ON a.category_id = c.id
+             LEFT JOIN events e ON a.event_id = e.id
+             LEFT JOIN users u ON a.author_id = u.id
+             WHERE a.is_published = 1
+               AND (a.title LIKE ? OR a.excerpt LIKE ? OR a.content LIKE ? OR a.byline LIKE ?)
+             ORDER BY a.published_at DESC`
+          )
+          .all(like, like, like, like)
+      : [];
+
+    res.render('search', {
+      title: query ? `Search: ${query}` : 'Search',
+      query,
+      results
+    });
+  } catch (err) {
+    console.error('Error searching articles:', err);
+    res.status(500).send('Server Error');
+  }
+});
+
 // GET /about - About Us & Editorial Board (PDF page 6)
 router.get('/about', (req, res) => {
   try {

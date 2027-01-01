@@ -94,7 +94,7 @@ const articlesData = [
     title: 'CAS Student Council Opens Second-Semester Transparency & Org Budget Review',
     categorySlug: 'news',
     eventSlug: 'cass-events',
-    image: '/images/demo-photo-1.svg',
+    image: '/images/hero-stc.jpg',
     byline: 'The Stripeline News Desk (XU–Ateneo CAS)',
     read_time: '4 min read',
     pull_quote: 'Accountability in student governance begins with open ledgers and accessible assembly records.',
@@ -112,7 +112,7 @@ const articlesData = [
     title: 'TXC Campus Week Highlights Student Orgs Across the XU Quadrangle',
     categorySlug: 'news',
     eventSlug: 'txc',
-    image: '/images/demo-photo-2.svg',
+    image: '/images/card-quad-2.jpg',
     byline: 'Campus Beat Reporter',
     read_time: '3 min read',
     pull_quote: 'Campus traditions thrive when every CAS organization has space to showcase its advocacy.',
@@ -129,7 +129,7 @@ const articlesData = [
     title: 'STC Building Room 214 Reopens Newsroom Desk for CAS Contributors',
     categorySlug: 'news',
     eventSlug: 'stc-campus-briefs',
-    image: '/images/demo-photo-3.svg',
+    image: '/images/card-stc-3.jpg',
     byline: 'Editorial Secretariat',
     read_time: '3 min read',
     pull_quote: 'Room 214 remains an open newsroom for CAS writers, photographers, and illustrators.',
@@ -279,27 +279,27 @@ const insertMedia = db.prepare(`
 `);
 
 insertMedia.run(
-  '/images/demo-photo-1.svg',
-  'demo-photo-1.svg',
-  'image/svg+xml',
-  'STC Building & CAS Quadrangle — Photo by [DEMO CREDIT] / The Stripeline [DEMO MEDIA — REPLACE WITH OFFICIAL XU/STRIPELINE PHOTOS]',
+  '/images/card-stc-1.jpg',
+  'card-stc-1.jpg',
+  'image/jpeg',
+  'STC Building & CAS Quadrangle — Photo by [DEMO CREDIT] / The Stripeline',
   eventMap['news/cass-events'],
   reporterUser.lastInsertRowid
 );
 insertMedia.run(
-  '/images/demo-photo-2.svg',
-  'demo-photo-2.svg',
-  'image/svg+xml',
-  'Room 214 Newsroom Desk — Photo by [DEMO CREDIT] / The Stripeline [DEMO MEDIA — REPLACE WITH OFFICIAL XU/STRIPELINE PHOTOS]',
+  '/images/card-quad-2.jpg',
+  'card-quad-2.jpg',
+  'image/jpeg',
+  'TXC Campus Week Student Orgs at XU Quadrangle — Photo by [DEMO CREDIT] / The Stripeline',
   eventMap['news/txc'],
   reporterUser.lastInsertRowid
 );
 insertMedia.run(
-  '/images/demo-photo-3.svg',
-  'demo-photo-3.svg',
-  'image/svg+xml',
-  'XU Covered Courts & CAS Tigers — Photo by [DEMO CREDIT] / The Stripeline [DEMO MEDIA — REPLACE WITH OFFICIAL XU/STRIPELINE PHOTOS]',
-  eventMap['sports/xu-intramurals'],
+  '/images/card-stc-3.jpg',
+  'card-stc-3.jpg',
+  'image/jpeg',
+  'STC Building Facade, Xavier University – Ateneo de Cagayan — Photo by [DEMO CREDIT] / The Stripeline',
+  eventMap['news/stc-campus-briefs'],
   reporterUser.lastInsertRowid
 );
 

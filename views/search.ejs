@@ -1,0 +1,38 @@
+<section class="ed-section" aria-labelledby="search-heading">
+  <div class="ed-section-head">
+    <h1 class="ed-page-title" id="search-heading">Search: “<%= query %>”</h1>
+    <span class="ed-meta"><%= results.length %> <%= results.length === 1 ? 'result' : 'results' %></span>
+  </div>
+
+  <% if (results.length > 0) { %>
+    <div class="ed-article-list">
+      <% results.forEach(function(art) { %>
+        <article class="ed-list-row">
+          <a href="/article/<%= art.slug %>" class="ed-list-link">
+            <div class="ed-list-media">
+              <img src="<%= art.image || '/images/card-stc-1.jpg' %>" alt="<%= art.title %>" class="ed-img" loading="lazy" decoding="async">
+            </div>
+            <div class="ed-list-body">
+              <span class="ed-kicker"><%= art.category_name || 'News' %><%= art.event_name ? ' · ' + art.event_name : '' %></span>
+              <h2 class="ed-list-headline"><%= art.title %></h2>
+              <p class="ed-story-deck">
+                <%= (art.excerpt || '').replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %>
+              </p>
+              <div class="ed-meta">
+                <span>By <%= art.byline || art.author_name || 'The Stripeline Staff' %></span>
+                <% if (art.read_time) { %>
+                  <span aria-hidden="true">|</span>
+                  <span><%= art.read_time %></span>
+                <% } %>
+              </div>
+            </div>
+          </a>
+        </article>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="bp-empty-state">
+      <p>No stories matched “<%= query %>”. Try another keyword or browse our sections above.</p>
+    </div>
+  <% } %>
+</section>
