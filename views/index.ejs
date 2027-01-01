@@ -1,115 +1,147 @@
-<!-- Broadsheet Front Page (Manila Times x IBM Carbon 2x Grid) -->
-<section class="bp-section bp-frontpage">
-  <!-- Main 8-Column Lead + Secondary Stories -->
-  <div class="bp-front-main">
-    <div class="bp-carousel" id="bpCarousel">
-      <div class="bp-carousel-track">
-        <% if (carouselArticles && carouselArticles.length > 0) { %>
-          <% carouselArticles.forEach(function(item, idx) { %>
-            <a
-              href="/article/<%= item.slug %>"
-              class="bp-carousel-slide <%= idx === 0 ? 'is-active' : '' %>"
-              data-slide="<%= idx %>"
-            >
-              <div class="bp-tile bp-tile-hero">
+<!-- Editorial Front Page — 12-Column Content-First News Layout -->
+<div class="ed-demo-notice" role="note">
+  <span class="ed-demo-dot" aria-hidden="true"></span>
+  <span>Preview edition — sample XU–Ateneo de Cagayan demo content. Replace before publishing.</span>
+</div>
+
+<!-- 1. Featured Lead Story Carousel (Text beside 16:9 image, no scrim collision) -->
+<section class="ed-section ed-lead-section" aria-label="Featured stories">
+  <div class="bp-carousel ed-lead-carousel" id="bpCarousel">
+    <div class="bp-carousel-track">
+      <% if (carouselArticles && carouselArticles.length > 0) { %>
+        <% carouselArticles.forEach(function(item, idx) { %>
+          <article
+            class="bp-carousel-slide ed-lead-slide <%= idx === 0 ? 'is-active' : '' %>"
+            data-slide="<%= idx %>"
+          >
+            <a href="/article/<%= item.slug %>" class="ed-lead-grid">
+              <div class="ed-lead-media">
                 <% if (item.image) { %>
-                  <img src="<%= item.image %>" alt="<%= item.title %>" class="bp-tile-img">
+                  <img
+                    src="<%= item.image %>"
+                    alt="<%= item.title %>"
+                    class="ed-img"
+                    decoding="async"
+                    <%= idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"' %>
+                  >
                 <% } %>
-                <div class="bp-tile-overlay">
-                  <% if (item.is_demo) { %>
-                    <span class="bp-demo-badge">[DEMO PREVIEW — REPLACE BEFORE PUBLISHING]</span>
+              </div>
+              <div class="ed-lead-content">
+                <span class="ed-kicker"><%= item.category_name || 'Top Story' %><%= item.event_name ? ' · ' + item.event_name : '' %></span>
+                <h1 class="ed-lead-headline"><%= item.title %></h1>
+                <p class="ed-lead-deck">
+                  <%= (item.excerpt || 'A lead or short description of what the article is about.').replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %>
+                </p>
+                <div class="ed-meta">
+                  <span>By <%= item.byline || 'The Stripeline Staff' %></span>
+                  <% if (item.read_time) { %>
+                    <span aria-hidden="true">·</span>
+                    <span><%= item.read_time %></span>
                   <% } %>
-                  <span class="bp-tile-kicker"><%= item.category_name || 'TOP STORY' %><%= item.event_name ? ' • ' + item.event_name : '' %></span>
-                  <span class="bp-tile-title"><%= item.title %></span>
                 </div>
               </div>
-              <div class="bp-lead-meta">
-                <p class="bp-lead-caption">
-                  <%= item.excerpt || 'A lead or short description of what the article is about.' %>
-                </p>
-                <% if (item.byline || item.read_time) { %>
-                  <span class="bp-lead-byline">By <%= item.byline || 'The Stripeline Staff' %><%= item.read_time ? ' • ' + item.read_time : '' %></span>
-                <% } %>
-              </div>
             </a>
-          <% }); %>
-        <% } %>
-      </div>
-
-      <% if (carouselArticles && carouselArticles.length > 1) { %>
-        <div class="bp-carousel-controls" role="group" aria-label="Story carousel controls">
-          <button type="button" class="bp-carousel-btn" id="bpPrevSlide" aria-label="Previous story">‹</button>
-          <div class="bp-carousel-dots" id="bpCarouselDots">
-            <% carouselArticles.forEach(function(_, idx) { %>
-              <button
-                type="button"
-                class="bp-dot <%= idx === 0 ? 'is-active' : '' %>"
-                data-dot="<%= idx %>"
-                aria-label="Go to slide <%= idx + 1 %>"
-                aria-pressed="<%= idx === 0 ? 'true' : 'false' %>"
-              ></button>
-            <% }); %>
-          </div>
-          <span class="sr-only" id="bpCarouselStatus" aria-live="polite">Slide 1 of <%= carouselArticles.length %></span>
-          <button type="button" class="bp-carousel-btn" id="bpNextSlide" aria-label="Next story">›</button>
-        </div>
+          </article>
+        <% }); %>
       <% } %>
     </div>
 
-    <!-- Secondary Editorial Grid -->
-    <div class="bp-section-head">
-      <span class="bp-section-head-title">Latest Campus Reports</span>
-    </div>
-    <div class="bp-cards-3">
-      <% recentArticles.forEach(function(item) { %>
-        <a href="/article/<%= item.slug %>" class="bp-card-link">
-          <div class="bp-tile bp-tile-card">
-            <% if (item.image) { %>
-              <img src="<%= item.image %>" alt="<%= item.title %>" class="bp-tile-img">
-            <% } %>
-            <div class="bp-tile-overlay">
-              <span class="bp-tile-label"><%= item.category_name || 'NEWS' %></span>
-              <span class="bp-tile-sub"><%= item.title %></span>
-            </div>
-          </div>
-          <p class="bp-card-desc">
-            <%= item.excerpt || 'A brief description of the article.' %>
-          </p>
-        </a>
-      <% }); %>
-    </div>
+    <% if (carouselArticles && carouselArticles.length > 1) { %>
+      <div class="ed-carousel-bar" role="group" aria-label="Story carousel controls">
+        <div class="bp-carousel-dots" id="bpCarouselDots">
+          <% carouselArticles.forEach(function(_, idx) { %>
+            <button
+              type="button"
+              class="bp-dot <%= idx === 0 ? 'is-active' : '' %>"
+              data-dot="<%= idx %>"
+              aria-label="Go to slide <%= idx + 1 %>"
+              aria-pressed="<%= idx === 0 ? 'true' : 'false' %>"
+            ></button>
+          <% }); %>
+        </div>
+        <span class="sr-only" id="bpCarouselStatus" aria-live="polite">Slide 1 of <%= carouselArticles.length %></span>
+        <div class="ed-carousel-arrows">
+          <button type="button" class="bp-carousel-btn" id="bpPrevSlide" aria-label="Previous story">‹</button>
+          <button type="button" class="bp-carousel-btn" id="bpNextSlide" aria-label="Next story">›</button>
+        </div>
+      </div>
+    <% } %>
   </div>
-
-  <!-- Right 4-Column Newspaper Digest Rail ("Highlights & Latest") -->
-  <aside class="bp-front-rail">
-    <div class="bp-rail-header">
-      <span>Highlights &amp; Picks</span>
-    </div>
-    <div class="bp-rail-list">
-      <% highlightArticles.slice(0, 4).forEach(function(item, idx) { %>
-        <a href="/article/<%= item.slug %>" class="bp-rail-item">
-          <div class="bp-rail-num">0<%= idx + 1 %></div>
-          <div class="bp-rail-body">
-            <span class="bp-rail-kicker"><%= item.category_name || 'HIGHLIGHT' %><%= item.event_name ? ' • ' + item.event_name : '' %></span>
-            <h3 class="bp-rail-title"><%= item.title %></h3>
-            <span class="bp-rail-meta"><%= item.read_time || '3 min read' %></span>
-          </div>
-        </a>
-      <% }); %>
-    </div>
-  </aside>
 </section>
 
-<!-- Full-Width Carbon Media / Video Highlights Band -->
-<section class="bp-section bp-media-band">
-  <div class="bp-section-head bp-section-head-dark">
-    <span class="bp-section-head-title">News Coverage &amp; Video Highlights</span>
-    <a href="/multimedia" class="bp-section-head-link">View Multimedia →</a>
+<!-- 2. Latest Campus Reports (Clean 12-Col Hairline Dividers, No Heavy Card Boxes) -->
+<section class="ed-section" aria-labelledby="latest-heading">
+  <div class="ed-section-head">
+    <h2 class="ed-section-title" id="latest-heading">Latest Campus Reports</h2>
+    <a href="/news" class="ed-section-link">All News →</a>
   </div>
+
+  <div class="ed-grid-3">
+    <%
+      // Deduplicate hero story if possible while keeping 3 stories visible
+      const leadSlug = (carouselArticles && carouselArticles[0]) ? carouselArticles[0].slug : null;
+      const nonLead = (recentArticles || []).filter(function(a) { return a.slug !== leadSlug; });
+      const latestDisplay = nonLead.length >= 3 ? nonLead.slice(0, 3) : (recentArticles || []).slice(0, 3);
+      latestDisplay.forEach(function(item) {
+    %>
+      <article class="ed-story-col">
+        <a href="/article/<%= item.slug %>" class="ed-story-link">
+          <div class="ed-story-media">
+            <% if (item.image) { %>
+              <img src="<%= item.image %>" alt="<%= item.title %>" class="ed-img" loading="lazy" decoding="async">
+            <% } %>
+          </div>
+          <div class="ed-story-body">
+            <span class="ed-kicker"><%= item.category_name || 'News' %><%= item.event_name ? ' · ' + item.event_name : '' %></span>
+            <h3 class="ed-story-headline"><%= item.title %></h3>
+            <p class="ed-story-deck">
+              <%= (item.excerpt || 'A brief description of the article.').replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %>
+            </p>
+            <div class="ed-meta">
+              <span><%= item.byline || 'Stripeline Staff' %></span>
+              <% if (item.read_time) { %>
+                <span aria-hidden="true">·</span>
+                <span><%= item.read_time %></span>
+              <% } %>
+            </div>
+          </div>
+        </a>
+      </article>
+    <% }); %>
+  </div>
+</section>
+
+<!-- 3. Highlights & Picks (Directly Below Latest Campus Reports — 4-Col Hairline Strip) -->
+<section class="ed-section" aria-labelledby="highlights-heading">
+  <div class="ed-section-head">
+    <h2 class="ed-section-title" id="highlights-heading">Highlights &amp; Picks</h2>
+  </div>
+
+  <div class="ed-highlights-strip">
+    <% highlightArticles.slice(0, 4).forEach(function(item, idx) { %>
+      <a href="/article/<%= item.slug %>" class="ed-pick-item">
+        <span class="ed-pick-num" aria-hidden="true">0<%= idx + 1 %></span>
+        <div class="ed-pick-body">
+          <span class="ed-kicker"><%= item.category_name || 'Highlight' %><%= item.event_name ? ' · ' + item.event_name : '' %></span>
+          <h3 class="ed-pick-headline"><%= item.title %></h3>
+          <span class="ed-meta"><%= item.read_time || '3 min read' %></span>
+        </div>
+      </a>
+    <% }); %>
+  </div>
+</section>
+
+<!-- 4. News Coverage & Video Highlights (Dark Editorial Media Band) -->
+<section class="ed-section ed-media-band" aria-labelledby="video-heading">
+  <div class="ed-section-head ed-section-head-dark">
+    <h2 class="ed-section-title" id="video-heading">News Coverage &amp; Video Highlights</h2>
+    <a href="/multimedia" class="ed-section-link">View Multimedia →</a>
+  </div>
+
   <div class="bp-video-player" id="bpVideoPlayer">
     <div class="bp-rec-badge" aria-hidden="true">
       <span class="bp-rec-dot"></span>
-      <span class="bp-rec-text">REC • XU–ATENEO CAS</span>
+      <span class="bp-rec-text">REC · XU–ATENEO CAS</span>
     </div>
 
     <div class="bp-video-stage">
@@ -117,9 +149,9 @@
         <video class="bp-video-el" id="bpVideoEl" poster="/images/demo-video-poster.svg" src="<%= videoHighlight.filename.startsWith('/') ? videoHighlight.filename : '/uploads/' + videoHighlight.filename %>"></video>
       <% } else { %>
         <div class="bp-demo-video-wrap" id="bpHomeDemoWrap" data-demo-player>
-          <img src="/images/demo-video-poster.svg" alt="XU–Ateneo News Coverage Highlights" class="bp-demo-poster">
+          <img src="/images/demo-video-poster.svg" alt="XU–Ateneo News Coverage Highlights" class="bp-demo-poster" loading="lazy" decoding="async">
           <canvas class="bp-demo-canvas" width="960" height="540" aria-label="Demo campus highlights video"></canvas>
-          <button type="button" class="bp-demo-play-overlay" aria-label="Play Demo Video">▶ PLAY DEMO REEL (04:10)</button>
+          <button type="button" class="bp-demo-play-overlay" aria-label="Play Demo Video">▶ Play Reel (04:10)</button>
         </div>
       <% } %>
     </div>

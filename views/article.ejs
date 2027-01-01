@@ -1,55 +1,60 @@
-<!-- Article Reader (PDF pages 5 & 19) -->
-<article class="bp-section bp-article-reader">
-  <!-- Headline / Pic Banner -->
-  <div class="bp-tile bp-tile-article-hero">
-    <% if (article.image) { %>
-      <img src="<%= article.image %>" alt="<%= article.title %>" class="bp-tile-img">
+<!-- Article Reader — Focused 65ch Editorial Reading Experience -->
+<article class="ed-article">
+  <header class="ed-article-header">
+    <span class="ed-kicker">
+      <%= article.category_name || 'News' %><%= article.event_name ? ' · ' + article.event_name : '' %>
+    </span>
+    <h1 class="ed-article-title"><%= article.title %></h1>
+    <% if (article.excerpt) { %>
+      <p class="ed-article-deck">
+        <%= article.excerpt.replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %>
+      </p>
     <% } %>
-    <div class="bp-tile-overlay">
-      <% if (article.is_demo) { %>
-        <span class="bp-demo-badge">[DEMO PREVIEW — REPLACE BEFORE PUBLISHING]</span>
-      <% } %>
-      <span class="bp-tile-kicker">HEADLINE / PIC</span>
-      <h1 class="bp-article-hero-title"><%= article.title %></h1>
+    <div class="ed-article-byline-row">
+      <span class="ed-article-author-inline">By <%= article.byline || article.author_name || 'The Stripeline Staff' %></span>
+      <span class="ed-meta">
+        <%= article.published_at ? new Date(article.published_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '' %><%= article.read_time ? ' · ' + article.read_time : '' %>
+      </span>
     </div>
-  </div>
+  </header>
 
-  <!-- Campus Metadata Row -->
-  <div class="bp-article-meta">
-    <span><%= article.category_name || 'News' %><%= article.event_name ? ' • ' + article.event_name : '' %></span>
-    <span><%= article.published_at ? new Date(article.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '' %><%= article.read_time ? ' • ' + article.read_time : '' %></span>
-  </div>
+  <% if (article.is_demo) { %>
+    <div class="ed-demo-notice ed-demo-notice-article" role="note">
+      <span class="ed-demo-dot" aria-hidden="true"></span>
+      <span>Demo preview entry — replace copy and photography before publishing.</span>
+    </div>
+  <% } %>
 
-  <!-- Justified Body with First-Line Indents -->
-  <div class="bp-article-content">
-    <%- article.content %>
-  </div>
-
-  <!-- Inline Article Photo with Caption & Credit Line -->
-  <figure class="bp-inline-figure">
+  <!-- Inline Editorial Figure (Above/Leading Article Body) -->
+  <figure class="bp-inline-figure ed-article-figure">
     <div class="bp-inline-photo-wrap">
       <img
         src="<%= article.image || '/images/demo-photo-1.svg' %>"
         alt="<%= article.title %>"
         class="bp-inline-photo"
+        decoding="async"
       >
     </div>
     <figcaption class="bp-inline-caption">
-      <span><%= article.excerpt || 'Campus scene at Xavier University – Ateneo de Cagayan.' %></span>
-      <span class="bp-photo-credit">Photo by [DEMO CREDIT] / The Stripeline • [DEMO MEDIA — REPLACE WITH OFFICIAL XU/STRIPELINE PHOTOS]</span>
+      <span class="bp-photo-credit">Photo by [DEMO CREDIT] / The Stripeline</span>
     </figcaption>
   </figure>
 
+  <!-- Reading Column (60–75 characters per line) -->
+  <div class="bp-article-content ed-article-prose">
+    <%- article.content %>
+  </div>
+
   <% if (article.pull_quote) { %>
-    <blockquote class="bp-pull-quote">
-      <div class="bp-pull-quote-badge">[S] <%= article.category_name || 'OPINION' %> |</div>
-      <div class="bp-pull-quote-mark">“</div>
+    <blockquote class="bp-pull-quote ed-article-quote">
       <p><%= article.pull_quote %></p>
     </blockquote>
   <% } %>
 
-  <!-- Author Line -->
-  <div class="bp-article-author">
-    AUTHOR: <%= article.byline || article.author_name || 'The Stripeline Staff' %>
-  </div>
+  <footer class="ed-article-footer">
+    <div class="ed-meta">Published by The Stripeline Publication · Xavier University – Ateneo de Cagayan</div>
+    <% if (article.category_slug) { %>
+      <a href="/<%= article.category_slug %>" class="ed-section-link">← More in <%= article.category_name || article.category_slug %></a>
+    <% } %>
+  </footer>
 </article>
