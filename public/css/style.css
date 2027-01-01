@@ -520,17 +520,17 @@ a.bp-tile:hover .bp-tile-img,
    Manila Times Broadsheet Front Page Grid + Carbon Media Band
    -------------------------------------------------------------------------- */
 .bp-frontpage {
-  display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-  gap: var(--cds-sp-07);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cds-sp-08);
 }
 
 .bp-front-main {
   display: flex;
   flex-direction: column;
-  gap: var(--cds-sp-06);
+  gap: var(--cds-sp-07);
   min-width: 0;
+  width: 100%;
 }
 
 .bp-lead-meta {
@@ -592,11 +592,10 @@ a.bp-tile:hover .bp-tile-img,
 }
 
 .bp-front-rail {
+  width: 100%;
   background-color: var(--cds-layer-01);
   border: 1px solid var(--cds-border-subtle);
   border-top: 3px solid var(--cds-brand);
-  position: sticky;
-  top: 16px;
 }
 
 .bp-rail-header {
@@ -611,24 +610,34 @@ a.bp-tile:hover .bp-tile-img,
 }
 
 .bp-rail-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background-color: var(--cds-border-subtle);
 }
 
 .bp-rail-item {
   display: flex;
   gap: var(--cds-sp-04);
   padding: var(--cds-sp-05);
-  border-bottom: 1px solid var(--cds-border-subtle);
-  transition: background-color 0.15s ease;
-}
-
-.bp-rail-item:last-child {
-  border-bottom: none;
+  background-color: var(--cds-layer-01);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .bp-rail-item:hover {
   background-color: var(--cds-layer-02);
+}
+
+@media (max-width: 960px) {
+  .bp-rail-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .bp-rail-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .bp-rail-num {
@@ -679,16 +688,6 @@ a.bp-tile:hover .bp-tile-img,
   border: none;
   max-width: 960px;
   margin: 0 auto;
-}
-
-@media (max-width: 960px) {
-  .bp-frontpage {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .bp-front-rail {
-    position: static;
-  }
 }
 
 /* --------------------------------------------------------------------------
