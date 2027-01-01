@@ -42,6 +42,115 @@
 
   /* Layout */
   --cds-max-w: 1312px;
+
+  /* Motion Tokens (Emil Kowalski: crisp ease-out, fast tactile durations) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 160ms;
+  --dur-med: 240ms;
+}
+
+/* WAI Accessibility Utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--cds-brand);
+  color: var(--cds-text-on-color);
+  font-family: var(--cds-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 12px 18px;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cds-brand);
+  outline-offset: 2px;
+}
+
+.bp-header :focus-visible,
+.bp-footer :focus-visible,
+.bp-media-band :focus-visible {
+  outline-color: var(--cds-accent);
+}
+
+/* Tactile Press Feedback (scale(0.97) on active, GPU-only transform) */
+.bp-carousel-btn,
+.bp-player-btn,
+.bp-demo-play-overlay,
+.bp-hamburger,
+.bp-dot {
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.bp-carousel-btn:active,
+.bp-player-btn:active,
+.bp-hamburger:active {
+  transform: scale(0.96);
+}
+
+.bp-demo-play-overlay:active {
+  transform: translate(-50%, -50%) scale(0.97);
+}
+
+/* Crisp Slide & Drawer Reveal (never from scale(0)) */
+@keyframes cdsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bp-carousel-slide.is-active {
+  animation: cdsFadeUp var(--dur-med) var(--ease-out);
+}
+
+.bp-nav-mobile-drawer:not([hidden]) {
+  animation: cdsFadeUp var(--dur-fast) var(--ease-out);
+}
+
+/* Hover polish restricted to fine pointer devices (no sticky touch hovers) */
+@media (hover: hover) and (pointer: fine) {
+  .bp-tile-img {
+    transition: transform 280ms var(--ease-out);
+  }
+  .bp-card-link:hover .bp-tile-img,
+  .bp-event-card:hover .bp-tile-img,
+  .bp-article-row:hover .bp-tile-img,
+  .bp-carousel-slide:hover .bp-tile-img {
+    transform: scale(1.025);
+  }
+}
+
+/* Respect Reduced Motion Preference (WAI / WCAG) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 *, *::before, *::after {

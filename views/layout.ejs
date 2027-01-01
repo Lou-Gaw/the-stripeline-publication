@@ -11,9 +11,10 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="bp-body">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="bp-sheet">
     <%- include('partials/header') %>
-    <main class="bp-main">
+    <main class="bp-main" id="main-content" tabindex="-1">
       <%- body %>
     </main>
     <%- include('partials/footer') %>

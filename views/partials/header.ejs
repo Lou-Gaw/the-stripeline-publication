@@ -29,7 +29,7 @@
       <% site.nav.forEach(function(item) { 
         const isActive = typeof currentPath !== 'undefined' && (currentPath === item.href || currentPath.startsWith(item.href + '/'));
       %>
-        <a href="<%= item.href %>" class="bp-nav-link <%= isActive ? 'is-active' : '' %>"><%= item.label %></a>
+        <a href="<%= item.href %>" class="bp-nav-link <%= isActive ? 'is-active' : '' %>" <%- isActive ? 'aria-current="page"' : '' %>><%= item.label %></a>
       <% }); %>
     </div>
   </nav>

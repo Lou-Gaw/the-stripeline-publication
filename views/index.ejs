@@ -37,7 +37,7 @@
       </div>
 
       <% if (carouselArticles && carouselArticles.length > 1) { %>
-        <div class="bp-carousel-controls">
+        <div class="bp-carousel-controls" role="group" aria-label="Story carousel controls">
           <button type="button" class="bp-carousel-btn" id="bpPrevSlide" aria-label="Previous story">‹</button>
           <div class="bp-carousel-dots" id="bpCarouselDots">
             <% carouselArticles.forEach(function(_, idx) { %>
@@ -46,9 +46,11 @@
                 class="bp-dot <%= idx === 0 ? 'is-active' : '' %>"
                 data-dot="<%= idx %>"
                 aria-label="Go to slide <%= idx + 1 %>"
+                aria-pressed="<%= idx === 0 ? 'true' : 'false' %>"
               ></button>
             <% }); %>
           </div>
+          <span class="sr-only" id="bpCarouselStatus" aria-live="polite">Slide 1 of <%= carouselArticles.length %></span>
           <button type="button" class="bp-carousel-btn" id="bpNextSlide" aria-label="Next story">›</button>
         </div>
       <% } %>

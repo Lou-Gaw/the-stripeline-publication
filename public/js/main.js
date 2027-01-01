@@ -26,10 +26,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (slides.length > 1) {
     let current = 0;
+    const statusEl = document.getElementById('bpCarouselStatus');
     const showSlide = (index) => {
       current = (index + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
-      dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+      dots.forEach((d, i) => {
+        const active = i === current;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (statusEl) {
+        statusEl.textContent = `Slide ${current + 1} of ${slides.length}`;
+      }
     };
 
     if (prevBtn) prevBtn.addEventListener('click', () => showSlide(current - 1));
