@@ -1,12 +1,16 @@
 <header class="bp-header">
-  <!-- Thin Broadsheet Utility Bar -->
+  <!-- Thin Dark Utility Bar -->
   <div class="bp-utility-bar">
     <div class="bp-utility-inner">
-      <span class="bp-utility-date"><%= new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) %></span>
+      <span class="bp-utility-date"><%= new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: '2-digit', year: 'numeric' }).toUpperCase() %></span>
+      <div class="bp-utility-links">
+        <a href="/about">About</a>
+        <a href="#site-footer">Contact</a>
+      </div>
     </div>
   </div>
 
-  <!-- Centered Broadsheet Masthead (Manila Times x Carbon) -->
+  <!-- Centered Broadsheet Masthead -->
   <a href="/" class="bp-banner" aria-label="<%= site.publicationName %> Home">
     <div class="bp-banner-lockup">
       <img
@@ -17,7 +21,7 @@
       <div class="bp-masthead-divider" aria-hidden="true"></div>
       <div class="bp-banner-text">
         <span class="bp-banner-wordmark"><%= site.publicationName %></span>
-        <span class="bp-banner-subtitle">Xavier University – Ateneo de Cagayan • College of Arts and Sciences</span>
+        <span class="bp-banner-subtitle">Xavier University • Ateneo de Cagayan • College of Arts and Sciences</span>
       </div>
     </div>
   </a>

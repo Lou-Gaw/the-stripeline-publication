@@ -2,22 +2,22 @@
    Design tokens, 2x grid discipline, high contrast, sharp geometry, IBM Plex typography */
 
 :root {
-  /* Color Tokens (Carbon White / Gray 10 + Stripeline Brand Crimson & Amber) */
-  --cds-bg: #f4f4f4;
+  /* Color Tokens (Pure White Editorial Surface + Stripeline Crimson) */
+  --cds-bg: #ffffff;
   --cds-layer-01: #ffffff;
-  --cds-layer-02: #f4f4f4;
-  --cds-layer-hover: #e8e8e8;
+  --cds-layer-02: #f7f7f7;
+  --cds-layer-hover: #f0f0f0;
   --cds-shell-bg: #161616;
-  --cds-shell-border: #393939;
+  --cds-shell-border: #2e2e2e;
 
-  --cds-text-primary: #161616;
-  --cds-text-secondary: #525252;
-  --cds-text-helper: #6f6f6f;
+  --cds-text-primary: #141414;
+  --cds-text-secondary: #4a4a4a;
+  --cds-text-helper: #6e6e6e;
   --cds-text-on-color: #ffffff;
   --cds-text-inverse: #f4f4f4;
 
-  --cds-border-subtle: #e0e0e0;
-  --cds-border-strong: #8d8d8d;
+  --cds-border-subtle: #e5e5e5;
+  --cds-border-strong: #b0b0b0;
 
   --cds-brand: #890f0f;
   --cds-brand-hover: #6b0b0b;
@@ -197,26 +197,37 @@ a {
 .bp-header {
   background-color: var(--cds-layer-01);
   color: var(--cds-text-primary);
-  border-bottom: 2px solid var(--cds-text-primary);
+  border-bottom: 1px solid var(--cds-border-subtle);
 }
 
 .bp-utility-bar {
   background-color: var(--cds-shell-bg);
   color: #e0e0e0;
-  border-bottom: 1px solid var(--cds-shell-border);
 }
 
 .bp-utility-inner {
   max-width: var(--cds-max-w);
   margin: 0 auto;
-  padding: 6px var(--cds-sp-06);
+  padding: 7px var(--cds-sp-06);
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-family: var(--cds-font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
+}
+
+.bp-utility-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--cds-font-sans);
+  font-size: 0.75rem;
+  color: #d4d4d4;
+}
+
+.bp-utility-links a:hover {
+  color: #ffffff;
 }
 
 .bp-utility-edition {
@@ -640,6 +651,205 @@ a.bp-tile:hover .bp-tile-img,
 .ed-carousel-arrows {
   display: flex;
   gap: 6px;
+}
+
+.ed-lead-cta-wrap {
+  padding-top: var(--cds-sp-02);
+}
+
+.ed-btn-crimson {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--cds-brand);
+  color: #ffffff;
+  font-family: var(--cds-font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 2px;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.ed-btn-crimson:hover {
+  background-color: var(--cds-brand-hover);
+}
+
+.ed-btn-crimson:active {
+  transform: scale(0.97);
+}
+
+.ed-section-head-serif {
+  border-top: 1px solid var(--cds-border-subtle);
+  padding-top: var(--cds-sp-05);
+  padding-bottom: var(--cds-sp-05);
+  align-items: baseline;
+}
+
+.ed-section-title-serif {
+  font-family: var(--cds-font-serif);
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--cds-text-primary);
+}
+
+.ed-ruled-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: var(--cds-sp-05);
+}
+
+.ed-ruled-title {
+  font-family: var(--cds-font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cds-text-primary);
+  white-space: nowrap;
+}
+
+.ed-ruled-line {
+  height: 1px;
+  flex: 1;
+  background-color: var(--cds-border-subtle);
+}
+
+/* Cinema Video Highlights Band (Matching Mockup) */
+.ed-media-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: var(--cds-sp-04);
+}
+
+.ed-media-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ed-media-title {
+  font-family: var(--cds-font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.ed-media-link {
+  color: #c6c6c6;
+}
+
+.ed-media-link:hover {
+  color: #ffffff;
+}
+
+.ed-cinema-stage {
+  background: radial-gradient(circle at 50% 45%, #891111 0%, #4b0707 70%, #2a0404 100%);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ed-cinema-watermark {
+  position: absolute;
+  width: 38%;
+  max-width: 260px;
+  opacity: 0.14;
+  pointer-events: none;
+  filter: grayscale(20%);
+}
+
+.ed-cinema-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 24px;
+}
+
+.bp-demo-video-wrap.is-playing .ed-cinema-center,
+.bp-demo-video-wrap.is-playing .ed-cinema-watermark {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ed-cinema-play {
+  position: static;
+  transform: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: rgba(22, 22, 22, 0.85);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  font-size: 1.15rem;
+  padding: 0 0 0 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ed-cinema-play:active {
+  transform: scale(0.95);
+}
+
+.ed-cinema-heading {
+  font-family: var(--cds-font-serif);
+  font-size: clamp(1.15rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.ed-cinema-sub {
+  font-family: var(--cds-font-sans);
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ed-cinema-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background-color: #0e0e0e;
+  margin-top: 2px;
+}
+
+.ed-cinema-btn {
+  border: none;
+  padding: 4px 6px;
+  font-size: 0.85rem;
+}
+
+.ed-cinema-time,
+.ed-cinema-sep {
+  font-family: var(--cds-font-mono);
+  font-size: 0.72rem;
+  color: #c6c6c6;
+}
+
+.bp-footer-copy {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  color: #8d8d8d;
+}
+
+.bp-footer-motto {
+  font-family: var(--cds-font-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: #d4d4d4;
 }
 
 /* Section Headers */

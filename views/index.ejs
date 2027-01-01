@@ -1,10 +1,6 @@
-<!-- Editorial Front Page — 12-Column Content-First News Layout -->
-<div class="ed-demo-notice" role="note">
-  <span class="ed-demo-dot" aria-hidden="true"></span>
-  <span>Preview edition — sample XU–Ateneo de Cagayan demo content. Replace before publishing.</span>
-</div>
+<!-- Editorial Front Page — Clean Broadsheet Layout -->
 
-<!-- 1. Featured Lead Story Carousel (Text beside 16:9 image, no scrim collision) -->
+<!-- 1. Featured Lead Story Carousel -->
 <section class="ed-section ed-lead-section" aria-label="Featured stories">
   <div class="bp-carousel ed-lead-carousel" id="bpCarousel">
     <div class="bp-carousel-track">
@@ -14,8 +10,8 @@
             class="bp-carousel-slide ed-lead-slide <%= idx === 0 ? 'is-active' : '' %>"
             data-slide="<%= idx %>"
           >
-            <a href="/article/<%= item.slug %>" class="ed-lead-grid">
-              <div class="ed-lead-media">
+            <div class="ed-lead-grid">
+              <a href="/article/<%= item.slug %>" class="ed-lead-media">
                 <% if (item.image) { %>
                   <img
                     src="<%= item.image %>"
@@ -25,22 +21,31 @@
                     <%= idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"' %>
                   >
                 <% } %>
-              </div>
+              </a>
               <div class="ed-lead-content">
-                <span class="ed-kicker"><%= item.category_name || 'Top Story' %><%= item.event_name ? ' · ' + item.event_name : '' %></span>
-                <h1 class="ed-lead-headline"><%= item.title %></h1>
+                <span class="ed-kicker"><%= item.category_name || 'News' %><%= item.event_name ? ' · ' + item.event_name : '' %></span>
+                <a href="/article/<%= item.slug %>">
+                  <h1 class="ed-lead-headline"><%= item.title %></h1>
+                </a>
                 <p class="ed-lead-deck">
                   <%= (item.excerpt || 'A lead or short description of what the article is about.').replace('[DEMO PREVIEW — REPLACE BEFORE PUBLISHING] ', '') %>
                 </p>
                 <div class="ed-meta">
-                  <span>By <%= item.byline || 'The Stripeline Staff' %></span>
+                  <span><%= item.byline || 'The Stripeline News Desk' %></span>
+                  <% if (item.published_at) { %>
+                    <span aria-hidden="true">|</span>
+                    <span><%= new Date(item.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></span>
+                  <% } %>
                   <% if (item.read_time) { %>
-                    <span aria-hidden="true">·</span>
+                    <span aria-hidden="true">|</span>
                     <span><%= item.read_time %></span>
                   <% } %>
                 </div>
+                <div class="ed-lead-cta-wrap">
+                  <a href="/article/<%= item.slug %>" class="ed-btn-crimson">Read More →</a>
+                </div>
               </div>
-            </a>
+            </div>
           </article>
         <% }); %>
       <% } %>
@@ -69,16 +74,15 @@
   </div>
 </section>
 
-<!-- 2. Latest Campus Reports (Clean 12-Col Hairline Dividers, No Heavy Card Boxes) -->
+<!-- 2. Latest Campus Reports -->
 <section class="ed-section" aria-labelledby="latest-heading">
-  <div class="ed-section-head">
-    <h2 class="ed-section-title" id="latest-heading">Latest Campus Reports</h2>
+  <div class="ed-section-head ed-section-head-serif">
+    <h2 class="ed-section-title-serif" id="latest-heading">Latest Campus Reports</h2>
     <a href="/news" class="ed-section-link">All News →</a>
   </div>
 
   <div class="ed-grid-3">
     <%
-      // Deduplicate hero story if possible while keeping 3 stories visible
       const leadSlug = (carouselArticles && carouselArticles[0]) ? carouselArticles[0].slug : null;
       const nonLead = (recentArticles || []).filter(function(a) { return a.slug !== leadSlug; });
       const latestDisplay = nonLead.length >= 3 ? nonLead.slice(0, 3) : (recentArticles || []).slice(0, 3);
@@ -99,8 +103,12 @@
             </p>
             <div class="ed-meta">
               <span><%= item.byline || 'Stripeline Staff' %></span>
+              <% if (item.published_at) { %>
+                <span aria-hidden="true">|</span>
+                <span><%= new Date(item.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></span>
+              <% } %>
               <% if (item.read_time) { %>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true">|</span>
                 <span><%= item.read_time %></span>
               <% } %>
             </div>
@@ -111,10 +119,11 @@
   </div>
 </section>
 
-<!-- 3. Highlights & Picks (Directly Below Latest Campus Reports — 4-Col Hairline Strip) -->
+<!-- 3. More Updates & Picks -->
 <section class="ed-section" aria-labelledby="highlights-heading">
-  <div class="ed-section-head">
-    <h2 class="ed-section-title" id="highlights-heading">Highlights &amp; Picks</h2>
+  <div class="ed-ruled-heading">
+    <h2 class="ed-ruled-title" id="highlights-heading">MORE UPDATES &amp; PICKS</h2>
+    <span class="ed-ruled-line" aria-hidden="true"></span>
   </div>
 
   <div class="ed-highlights-strip">
@@ -131,45 +140,40 @@
   </div>
 </section>
 
-<!-- 4. News Coverage & Video Highlights (Dark Editorial Media Band) -->
+<!-- 4. News Coverage & Video Highlights -->
 <section class="ed-section ed-media-band" aria-labelledby="video-heading">
-  <div class="ed-section-head ed-section-head-dark">
-    <h2 class="ed-section-title" id="video-heading">News Coverage &amp; Video Highlights</h2>
-    <a href="/multimedia" class="ed-section-link">View Multimedia →</a>
+  <div class="ed-media-topbar">
+    <div class="ed-media-label">
+      <span class="bp-rec-dot" aria-hidden="true"></span>
+      <h2 class="ed-media-title" id="video-heading">NEWS COVERAGE &amp; VIDEO HIGHLIGHTS</h2>
+    </div>
+    <a href="/multimedia" class="ed-section-link ed-media-link">View Full Playlist →</a>
   </div>
 
   <div class="bp-video-player" id="bpVideoPlayer">
-    <div class="bp-rec-badge" aria-hidden="true">
-      <span class="bp-rec-dot"></span>
-      <span class="bp-rec-text">REC · XU–ATENEO CAS</span>
-    </div>
-
     <div class="bp-video-stage">
       <% if (videoHighlight && videoHighlight.filename && videoHighlight.mime_type && videoHighlight.mime_type.startsWith('video/')) { %>
         <video class="bp-video-el" id="bpVideoEl" poster="/images/demo-video-poster.svg" src="<%= videoHighlight.filename.startsWith('/') ? videoHighlight.filename : '/uploads/' + videoHighlight.filename %>"></video>
       <% } else { %>
-        <div class="bp-demo-video-wrap" id="bpHomeDemoWrap" data-demo-player>
-          <img src="/images/demo-video-poster.svg" alt="XU–Ateneo News Coverage Highlights" class="bp-demo-poster" loading="lazy" decoding="async">
+        <div class="bp-demo-video-wrap ed-cinema-stage" id="bpHomeDemoWrap" data-demo-player>
+          <img src="/images/stripeline-logo.png" alt="" class="ed-cinema-watermark" aria-hidden="true">
+          <div class="ed-cinema-center">
+            <button type="button" class="bp-demo-play-overlay ed-cinema-play" aria-label="Play Demo Video">▶</button>
+            <div class="ed-cinema-heading">TXC &amp; CAS EVENTS REEL (04:10)</div>
+            <div class="ed-cinema-sub">Xavier University · Ateneo de Cagayan · Multimedia Highlights</div>
+          </div>
           <canvas class="bp-demo-canvas" width="960" height="540" aria-label="Demo campus highlights video"></canvas>
-          <button type="button" class="bp-demo-play-overlay" aria-label="Play Demo Video">▶ Play Reel (04:10)</button>
         </div>
       <% } %>
     </div>
 
-    <div class="bp-video-controls">
-      <div class="bp-video-scrubber">
-        <span id="bpTimeCurrent" data-time-current>01:10</span>
-        <div class="bp-progress-track">
-          <div class="bp-progress-fill" data-progress-fill style="width: 28%;"></div>
-        </div>
-        <span id="bpTimeTotal">04:10</span>
-      </div>
-      <div class="bp-video-buttons" aria-label="Video player controls">
-        <button type="button" class="bp-player-btn" title="Loop" aria-label="Loop">↻</button>
-        <button type="button" class="bp-player-btn" title="Previous" aria-label="Previous">⏮</button>
-        <button type="button" class="bp-player-btn is-main" id="bpPlayPause" title="Play / Pause" aria-label="Play or Pause">❚❚</button>
-        <button type="button" class="bp-player-btn" title="Next" aria-label="Next">⏭</button>
-        <button type="button" class="bp-player-btn" title="Shuffle" aria-label="Shuffle">⇄</button>
+    <div class="ed-cinema-controls">
+      <button type="button" class="bp-player-btn is-main ed-cinema-btn" id="bpPlayPause" title="Play / Pause" aria-label="Play or Pause">▶</button>
+      <span class="ed-cinema-time" id="bpTimeCurrent" data-time-current>0:00</span>
+      <span class="ed-cinema-sep">/</span>
+      <span class="ed-cinema-time" id="bpTimeTotal">4:10</span>
+      <div class="bp-progress-track">
+        <div class="bp-progress-fill" data-progress-fill style="width: 18%;"></div>
       </div>
     </div>
   </div>
