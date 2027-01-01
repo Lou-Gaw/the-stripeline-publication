@@ -183,7 +183,7 @@ html, body {
   width: 100%;
   max-width: var(--cds-max-w);
   margin: 0 auto;
-  padding: var(--cds-sp-07) var(--cds-sp-06) var(--cds-sp-10);
+  padding: var(--cds-sp-06) var(--cds-sp-06) var(--cds-sp-09);
 }
 
 a {
@@ -229,7 +229,7 @@ a {
   justify-content: center;
   max-width: var(--cds-max-w);
   margin: 0 auto;
-  padding: var(--cds-sp-06) var(--cds-sp-06) var(--cds-sp-05);
+  padding: 18px var(--cds-sp-06) 14px;
   text-align: left;
 }
 
@@ -241,8 +241,8 @@ a {
 }
 
 .bp-masthead-logo {
-  width: 74px;
-  height: 74px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
@@ -250,7 +250,7 @@ a {
 
 .bp-masthead-divider {
   width: 1px;
-  height: 54px;
+  height: 46px;
   background-color: var(--cds-border-subtle);
   flex-shrink: 0;
 }
@@ -539,7 +539,11 @@ a.bp-tile:hover .bp-tile-img,
 }
 
 .ed-section {
-  margin-bottom: var(--cds-sp-09);
+  margin-bottom: var(--cds-sp-08);
+}
+
+.ed-section:last-child {
+  margin-bottom: 0;
 }
 
 .ed-kicker {
@@ -570,19 +574,18 @@ a.bp-tile:hover .bp-tile-img,
   transition: transform 240ms var(--ease-out);
 }
 
-/* 1. Lead Feature Story (7 / 5 split, clean white surface, no scrim text collision) */
+/* 1. Lead Feature Story (7 / 5 split, top-aligned editorial balance) */
 .ed-lead-carousel {
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--cds-border-subtle);
-  padding-bottom: var(--cds-sp-05);
+  padding-bottom: 0;
 }
 
 .ed-lead-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--cds-sp-07);
-  align-items: center;
+  align-items: start;
   color: var(--cds-text-primary);
 }
 
@@ -598,6 +601,7 @@ a.bp-tile:hover .bp-tile-img,
   display: flex;
   flex-direction: column;
   gap: var(--cds-sp-04);
+  padding-top: var(--cds-sp-02);
   min-width: 0;
 }
 
@@ -670,18 +674,21 @@ a.bp-tile:hover .bp-tile-img,
   color: var(--cds-brand);
 }
 
-/* 2. Latest Campus Reports (3-Col Hairline Dividers, Zero Heavy Card Boxes) */
+/* 2. Latest Campus Reports (3 Equal Columns, Centered Hairline Dividers) */
 .ed-grid-3 {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--cds-sp-06);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
 }
 
 .ed-story-col {
-  grid-column: span 4;
   min-width: 0;
-  padding-right: var(--cds-sp-06);
+  padding: 0 var(--cds-sp-06);
   border-right: 1px solid var(--cds-border-subtle);
+}
+
+.ed-story-col:first-child {
+  padding-left: 0;
 }
 
 .ed-story-col:last-child {
@@ -729,11 +736,11 @@ a.bp-tile:hover .bp-tile-img,
   color: var(--cds-text-secondary);
 }
 
-/* 3. Highlights & Picks (4-Col Hairline Strip Below Latest Reports) */
+/* 3. Highlights & Picks (4 Equal Columns, Centered Hairline Dividers) */
 .ed-highlights-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--cds-sp-06);
+  gap: 0;
   padding-bottom: var(--cds-sp-04);
   border-bottom: 1px solid var(--cds-border-subtle);
 }
@@ -742,9 +749,13 @@ a.bp-tile:hover .bp-tile-img,
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding-right: var(--cds-sp-05);
+  padding: 0 var(--cds-sp-05);
   border-right: 1px solid var(--cds-border-subtle);
   min-width: 0;
+}
+
+.ed-pick-item:first-child {
+  padding-left: 0;
 }
 
 .ed-pick-item:last-child {
@@ -910,29 +921,36 @@ a.bp-tile:hover .bp-tile-img,
     grid-column: span 12;
   }
 
-  .ed-story-col {
-    grid-column: span 6;
-    padding-right: 0;
+  .ed-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--cds-sp-06);
+  }
+
+  .ed-story-col,
+  .ed-story-col:first-child,
+  .ed-story-col:last-child {
+    padding: 0 0 var(--cds-sp-05);
     border-right: none;
-    padding-bottom: var(--cds-sp-05);
     border-bottom: 1px solid var(--cds-border-subtle);
   }
 
   .ed-highlights-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--cds-sp-05);
   }
 
-  .ed-pick-item {
-    padding-right: 0;
+  .ed-pick-item,
+  .ed-pick-item:first-child,
+  .ed-pick-item:last-child {
+    padding: 0 0 var(--cds-sp-04);
     border-right: none;
-    padding-bottom: var(--cds-sp-04);
     border-bottom: 1px solid var(--cds-border-subtle);
   }
 }
 
 @media (max-width: 640px) {
-  .ed-story-col {
-    grid-column: span 12;
+  .ed-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ed-highlights-strip {
